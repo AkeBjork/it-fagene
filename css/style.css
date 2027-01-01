@@ -1,0 +1,315 @@
+/* Farger og felles */
+:root {
+  --bakgrunn: #0e1230;
+  --flate: #1a2050;
+  --tekst: #f5f3ff;
+  --svakTekst: #c5c9ef;
+  --rosa: #ff7fab;
+  --gul: #ffd166;
+  --blaa: #6fdcf0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  background-color: var(--bakgrunn);
+  color: var(--tekst);
+}
+
+a {
+  color: var(--blaa);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 0.2rem solid var(--gul);
+  outline-offset: 0.2rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.9rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+main {
+  max-width: 75rem;
+  margin: auto;
+  padding: 0 5%;
+}
+
+section {
+  margin: 3rem 0;
+}
+
+.knapp {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 0.12rem solid var(--svakTekst);
+  border-radius: 2rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--tekst);
+}
+
+.knapp.hoved {
+  border-color: var(--gul);
+  background-color: var(--gul);
+  color: #1b1503;
+}
+
+/* Toppen */
+header {
+  padding: 3.5rem 5% 3rem;
+  text-align: center;
+  background: linear-gradient(160deg, #2a1a66, #7b2d83 60%, #c2476f);
+}
+
+header h1 {
+  max-width: 50rem;
+  margin: 0.8rem auto;
+  font-size: 2.4rem;
+}
+
+.ingress {
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+  font-size: 1.2rem;
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.merke {
+  display: inline-block;
+  margin: 0;
+  padding: 0.15rem 0.9rem;
+  border-radius: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.merke.it1 {
+  background-color: var(--rosa);
+  color: #2a0714;
+}
+
+.merke.it2 {
+  background-color: var(--blaa);
+  color: #04222a;
+}
+
+/* Action Hero II */
+.storspill {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.storspill video {
+  display: block;
+  width: 100%;
+  border-radius: 1rem;
+}
+
+.krav {
+  color: var(--gul);
+}
+
+/* Eksempler */
+.omEksempler {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.omEksempler p {
+  margin: 0;
+}
+
+.lapp {
+  padding: 1rem 1.2rem;
+  border-radius: 0.3rem;
+  background-color: #ffe9a8;
+  color: #3a2c00;
+  transform: rotate(-1deg);
+}
+
+.kortliste,
+.fagliste {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.kort {
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: var(--flate);
+}
+
+.kort img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.kortinnhold {
+  padding: 1.2rem;
+}
+
+.kortinnhold h3 {
+  margin-top: 0.6rem;
+}
+
+.kortinnhold .knapp {
+  margin: 0 0.4rem 0.4rem 0;
+}
+
+.laerer {
+  color: var(--svakTekst);
+}
+
+/* Fagene */
+.fag {
+  padding: 1.4rem;
+  border-radius: 1rem;
+  background-color: var(--flate);
+}
+
+.stolpe {
+  display: flex;
+  gap: 0.15rem;
+  height: 2.2rem;
+  margin: 1rem 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.fag ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fag .punkter {
+  margin: 0.8rem 0;
+  padding-left: 1.3rem;
+  list-style: disc;
+}
+
+.vektlinje {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.25rem 0;
+}
+
+.fargeprikk {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+}
+
+.prosent {
+  white-space: nowrap;
+  margin-left: auto;
+  font-weight: 700;
+}
+
+/* Spørsmål */
+details {
+  margin-bottom: 0.7rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 0.8rem;
+  background-color: var(--flate);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+footer {
+  padding: 2rem 5%;
+  text-align: center;
+  color: var(--svakTekst);
+}
+
+/* Kodesidene */
+.kodeside {
+  max-width: 68rem;
+}
+
+.kodeside pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 0.1rem solid #cdd4de;
+  border-radius: 0.6rem;
+  font-family: Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.kodeside .graf {
+  display: block;
+  width: 100%;
+  border-radius: 0.6rem;
+}
+
+/* Liggende skjerm, som PC */
+@media (orientation: landscape) {
+  header h1 {
+    font-size: 3.4rem;
+  }
+
+  .storspill {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .omEksempler {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+  }
+
+  .kortliste {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fagliste {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mindre bevegelse for dem som har valgt det på maskinen sin */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

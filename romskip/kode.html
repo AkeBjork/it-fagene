@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Romskip - koden</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="kodeside">
+    <p><a href="../index.html#eksempler">Tilbake til eksemplene</a></p>
+    <p class="merke it2">IT2</p>
+    <h1>Romskip</h1>
+    <p>Stjernene, asteroidene og romskipet er tre klasser som arver fra klassen Romting. Da trenger vi bare å skrive det de har felles, én gang.</p><p><a class="knapp hoved" href="spill/index.html">Spill</a></p>
+    <h2>main.py</h2>
+    <pre class="shiki light-plus" style="background-color:#FFFFFF;color:#000000" tabindex="0" aria-label="Koden i kode/main.py"><code><span class="line"><span style="color:#A31515">"""Romskip: samle stjerner og styr unna asteroidene."""</span></span>
+<span class="line"><span style="color:#AF00DB">import</span><span style="color:#000000"> asyncio</span></span>
+<span class="line"><span style="color:#AF00DB">import</span><span style="color:#000000"> math</span></span>
+<span class="line"><span style="color:#AF00DB">import</span><span style="color:#000000"> random</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#AF00DB">import</span><span style="color:#000000"> pygame </span><span style="color:#AF00DB">as</span><span style="color:#000000"> pg</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">class</span><span style="color:#267F99"> Romting</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">    """Superklasse for alt som beveger seg i spillet."""</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> __init__</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">, </span><span style="color:#001080">vindu</span><span style="color:#000000">: pg.Surface, </span><span style="color:#001080">x</span><span style="color:#000000">: </span><span style="color:#267F99">int</span><span style="color:#000000">, </span><span style="color:#001080">y</span><span style="color:#000000">: </span><span style="color:#267F99">int</span><span style="color:#000000">, </span><span style="color:#001080">storrelse</span><span style="color:#000000">: </span><span style="color:#267F99">int</span><span style="color:#000000">, </span><span style="color:#001080">fart</span><span style="color:#000000">: </span><span style="color:#267F99">int</span><span style="color:#000000">):</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.vindu = vindu</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.rect = pg.Rect(</span><span style="color:#098658">0</span><span style="color:#000000">, </span><span style="color:#098658">0</span><span style="color:#000000">, storrelse, storrelse)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.rect.center = (x, y)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.fart = fart</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> flytt</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Flytter tingen nedover."""</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.rect.y += </span><span style="color:#0000FF">self</span><span style="color:#000000">.fart</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> er_ute</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#267F99">bool</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Sjekker om tingen har forlatt vinduet."""</span></span>
+<span class="line"><span style="color:#AF00DB">        return</span><span style="color:#0000FF"> self</span><span style="color:#000000">.rect.top > </span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu.get_height()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> tegn</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Hver subklasse tegner seg selv."""</span></span>
+<span class="line"><span style="color:#000000">        pg.draw.rect(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, </span><span style="color:#A31515">"white"</span><span style="color:#000000">, </span><span style="color:#0000FF">self</span><span style="color:#000000">.rect)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">class</span><span style="color:#267F99"> Stjerne</span><span style="color:#000000">(</span><span style="color:#267F99">Romting</span><span style="color:#000000">):</span></span>
+<span class="line"><span style="color:#A31515">    """En stjerne som gir poeng."""</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> __init__</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">, </span><span style="color:#001080">vindu</span><span style="color:#000000">: pg.Surface, </span><span style="color:#001080">x</span><span style="color:#000000">: </span><span style="color:#267F99">int</span><span style="color:#000000">, </span><span style="color:#001080">fart</span><span style="color:#000000">: </span><span style="color:#267F99">int</span><span style="color:#000000">):</span></span>
+<span class="line"><span style="color:#267F99">        super</span><span style="color:#000000">().</span><span style="color:#795E26">__init__</span><span style="color:#000000">(vindu, x, -</span><span style="color:#098658">30</span><span style="color:#000000">, </span><span style="color:#098658">34</span><span style="color:#000000">, fart)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.poeng = </span><span style="color:#098658">10</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> tegn</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#000000">        punkter = []</span></span>
+<span class="line"><span style="color:#AF00DB">        for</span><span style="color:#000000"> i </span><span style="color:#AF00DB">in</span><span style="color:#795E26"> range</span><span style="color:#000000">(</span><span style="color:#098658">10</span><span style="color:#000000">):</span></span>
+<span class="line"><span style="color:#008000">            # Annethvert punkt ligger langt ut og langt inn</span></span>
+<span class="line"><span style="color:#000000">            radius = </span><span style="color:#0000FF">self</span><span style="color:#000000">.rect.width / </span><span style="color:#098658">2</span><span style="color:#AF00DB"> if</span><span style="color:#000000"> i % </span><span style="color:#098658">2</span><span style="color:#000000"> == </span><span style="color:#098658">0</span><span style="color:#AF00DB"> else</span><span style="color:#0000FF"> self</span><span style="color:#000000">.rect.width / </span><span style="color:#098658">4.5</span></span>
+<span class="line"><span style="color:#000000">            vinkel = math.radians(i * </span><span style="color:#098658">36</span><span style="color:#000000"> - </span><span style="color:#098658">90</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#000000">            punkter.append((</span><span style="color:#0000FF">self</span><span style="color:#000000">.rect.centerx + radius * math.cos(vinkel),</span></span>
+<span class="line"><span style="color:#0000FF">                            self</span><span style="color:#000000">.rect.centery + radius * math.sin(vinkel)))</span></span>
+<span class="line"><span style="color:#000000">        pg.draw.polygon(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, </span><span style="color:#A31515">"#ffd166"</span><span style="color:#000000">, punkter)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">class</span><span style="color:#267F99"> Asteroide</span><span style="color:#000000">(</span><span style="color:#267F99">Romting</span><span style="color:#000000">):</span></span>
+<span class="line"><span style="color:#A31515">    """En stein som tar et liv når den treffer romskipet."""</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> __init__</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">, </span><span style="color:#001080">vindu</span><span style="color:#000000">: pg.Surface, </span><span style="color:#001080">x</span><span style="color:#000000">: </span><span style="color:#267F99">int</span><span style="color:#000000">, </span><span style="color:#001080">storrelse</span><span style="color:#000000">: </span><span style="color:#267F99">int</span><span style="color:#000000">, </span><span style="color:#001080">fart</span><span style="color:#000000">: </span><span style="color:#267F99">int</span><span style="color:#000000">):</span></span>
+<span class="line"><span style="color:#267F99">        super</span><span style="color:#000000">().</span><span style="color:#795E26">__init__</span><span style="color:#000000">(vindu, x, -storrelse, storrelse, fart)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.vinkel = </span><span style="color:#098658">0</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.spinn = random.choice([-</span><span style="color:#098658">2</span><span style="color:#000000">, -</span><span style="color:#098658">1</span><span style="color:#000000">, </span><span style="color:#098658">1</span><span style="color:#000000">, </span><span style="color:#098658">2</span><span style="color:#000000">])</span></span>
+<span class="line"><span style="color:#008000">        # Ujevn kant, så ingen asteroider er like</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.kant = [random.uniform(</span><span style="color:#098658">0.8</span><span style="color:#000000">, </span><span style="color:#098658">1.1</span><span style="color:#000000">) </span><span style="color:#AF00DB">for</span><span style="color:#000000"> _ </span><span style="color:#AF00DB">in</span><span style="color:#795E26"> range</span><span style="color:#000000">(</span><span style="color:#098658">11</span><span style="color:#000000">)]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> flytt</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#267F99">        super</span><span style="color:#000000">().flytt()</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.vinkel += </span><span style="color:#0000FF">self</span><span style="color:#000000">.spinn</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> tegn</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#000000">        radius = </span><span style="color:#0000FF">self</span><span style="color:#000000">.rect.width / </span><span style="color:#098658">2</span></span>
+<span class="line"><span style="color:#000000">        punkter = []</span></span>
+<span class="line"><span style="color:#AF00DB">        for</span><span style="color:#000000"> i </span><span style="color:#AF00DB">in</span><span style="color:#795E26"> range</span><span style="color:#000000">(</span><span style="color:#795E26">len</span><span style="color:#000000">(</span><span style="color:#0000FF">self</span><span style="color:#000000">.kant)):</span></span>
+<span class="line"><span style="color:#000000">            vinkel = math.radians(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vinkel + i * </span><span style="color:#098658">360</span><span style="color:#000000"> / </span><span style="color:#795E26">len</span><span style="color:#000000">(</span><span style="color:#0000FF">self</span><span style="color:#000000">.kant))</span></span>
+<span class="line"><span style="color:#000000">            punkter.append((</span><span style="color:#0000FF">self</span><span style="color:#000000">.rect.centerx + radius * </span><span style="color:#0000FF">self</span><span style="color:#000000">.kant[i] * math.cos(vinkel),</span></span>
+<span class="line"><span style="color:#0000FF">                            self</span><span style="color:#000000">.rect.centery + radius * </span><span style="color:#0000FF">self</span><span style="color:#000000">.kant[i] * math.sin(vinkel)))</span></span>
+<span class="line"><span style="color:#000000">        pg.draw.polygon(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, </span><span style="color:#A31515">"#7d7a94"</span><span style="color:#000000">, punkter)</span></span>
+<span class="line"><span style="color:#000000">        pg.draw.polygon(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, </span><span style="color:#A31515">"#b6b3cc"</span><span style="color:#000000">, punkter, </span><span style="color:#098658">3</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#000000">        pg.draw.circle(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, </span><span style="color:#A31515">"#5f5c75"</span><span style="color:#000000">, </span><span style="color:#0000FF">self</span><span style="color:#000000">.rect.center, radius * </span><span style="color:#098658">0.25</span><span style="color:#000000">)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">class</span><span style="color:#267F99"> Romskip</span><span style="color:#000000">(</span><span style="color:#267F99">Romting</span><span style="color:#000000">):</span></span>
+<span class="line"><span style="color:#A31515">    """Romskipet som spilleren styrer."""</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> __init__</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">, </span><span style="color:#001080">vindu</span><span style="color:#000000">: pg.Surface):</span></span>
+<span class="line"><span style="color:#267F99">        super</span><span style="color:#000000">().</span><span style="color:#795E26">__init__</span><span style="color:#000000">(vindu, vindu.get_width() // </span><span style="color:#098658">2</span><span style="color:#000000">, vindu.get_height() - </span><span style="color:#098658">80</span><span style="color:#000000">, </span><span style="color:#098658">46</span><span style="color:#000000">, </span><span style="color:#098658">8</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.liv = </span><span style="color:#098658">3</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.trygg_tid = </span><span style="color:#098658">0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> styr</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Styrer med piltaster, A og D, eller med mus og finger."""</span></span>
+<span class="line"><span style="color:#000000">        taster = pg.key.get_pressed()</span></span>
+<span class="line"><span style="color:#000000">        retning = </span><span style="color:#098658">0</span></span>
+<span class="line"><span style="color:#AF00DB">        if</span><span style="color:#000000"> taster[pg.K_LEFT] </span><span style="color:#0000FF">or</span><span style="color:#000000"> taster[pg.K_a]:</span></span>
+<span class="line"><span style="color:#000000">            retning = -</span><span style="color:#098658">1</span></span>
+<span class="line"><span style="color:#AF00DB">        elif</span><span style="color:#000000"> taster[pg.K_RIGHT] </span><span style="color:#0000FF">or</span><span style="color:#000000"> taster[pg.K_d]:</span></span>
+<span class="line"><span style="color:#000000">            retning = </span><span style="color:#098658">1</span></span>
+<span class="line"><span style="color:#AF00DB">        elif</span><span style="color:#000000"> pg.mouse.get_pressed()[</span><span style="color:#098658">0</span><span style="color:#000000">]:</span></span>
+<span class="line"><span style="color:#000000">            avstand = pg.mouse.get_pos()[</span><span style="color:#098658">0</span><span style="color:#000000">] - </span><span style="color:#0000FF">self</span><span style="color:#000000">.rect.centerx</span></span>
+<span class="line"><span style="color:#AF00DB">            if</span><span style="color:#795E26"> abs</span><span style="color:#000000">(avstand) > </span><span style="color:#0000FF">self</span><span style="color:#000000">.fart:</span></span>
+<span class="line"><span style="color:#000000">                retning = </span><span style="color:#098658">1</span><span style="color:#AF00DB"> if</span><span style="color:#000000"> avstand > </span><span style="color:#098658">0</span><span style="color:#AF00DB"> else</span><span style="color:#000000"> -</span><span style="color:#098658">1</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.rect.x += retning * </span><span style="color:#0000FF">self</span><span style="color:#000000">.fart</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.rect.clamp_ip(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu.get_rect())</span></span>
+<span class="line"><span style="color:#AF00DB">        if</span><span style="color:#0000FF"> self</span><span style="color:#000000">.trygg_tid > </span><span style="color:#098658">0</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.trygg_tid -= </span><span style="color:#098658">1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> ta_skade</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Mister et liv, og er trygg i ett sekund etterpå."""</span></span>
+<span class="line"><span style="color:#AF00DB">        if</span><span style="color:#0000FF"> self</span><span style="color:#000000">.trygg_tid == </span><span style="color:#098658">0</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.liv -= </span><span style="color:#098658">1</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.trygg_tid = </span><span style="color:#098658">60</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> tegn</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#008000">        # Skipet blinker når det nettopp er truffet</span></span>
+<span class="line"><span style="color:#AF00DB">        if</span><span style="color:#0000FF"> self</span><span style="color:#000000">.trygg_tid % </span><span style="color:#098658">10</span><span style="color:#000000"> >= </span><span style="color:#098658">5</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#AF00DB">            return</span></span>
+<span class="line"><span style="color:#000000">        r = </span><span style="color:#0000FF">self</span><span style="color:#000000">.rect</span></span>
+<span class="line"><span style="color:#000000">        flamme = random.randint(</span><span style="color:#098658">12</span><span style="color:#000000">, </span><span style="color:#098658">26</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#000000">        pg.draw.polygon(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, </span><span style="color:#A31515">"#ff7e3d"</span><span style="color:#000000">, [(r.centerx - </span><span style="color:#098658">9</span><span style="color:#000000">, r.bottom - </span><span style="color:#098658">6</span><span style="color:#000000">), (r.centerx + </span><span style="color:#098658">9</span><span style="color:#000000">, r.bottom - </span><span style="color:#098658">6</span><span style="color:#000000">),</span></span>
+<span class="line"><span style="color:#000000">                                                (r.centerx, r.bottom + flamme)])</span></span>
+<span class="line"><span style="color:#000000">        pg.draw.polygon(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, </span><span style="color:#A31515">"#ff6b9d"</span><span style="color:#000000">, [(r.left, r.bottom), (r.centerx, r.top + </span><span style="color:#098658">16</span><span style="color:#000000">), (r.right, r.bottom)])</span></span>
+<span class="line"><span style="color:#000000">        pg.draw.polygon(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, </span><span style="color:#A31515">"#f5f3ff"</span><span style="color:#000000">, [(r.centerx - </span><span style="color:#098658">13</span><span style="color:#000000">, r.bottom - </span><span style="color:#098658">4</span><span style="color:#000000">), (r.centerx, r.top - </span><span style="color:#098658">8</span><span style="color:#000000">),</span></span>
+<span class="line"><span style="color:#000000">                                                (r.centerx + </span><span style="color:#098658">13</span><span style="color:#000000">, r.bottom - </span><span style="color:#098658">4</span><span style="color:#000000">)])</span></span>
+<span class="line"><span style="color:#000000">        pg.draw.circle(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, </span><span style="color:#A31515">"#5de0e6"</span><span style="color:#000000">, (r.centerx, r.centery + </span><span style="color:#098658">2</span><span style="color:#000000">), </span><span style="color:#098658">6</span><span style="color:#000000">)</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">class</span><span style="color:#267F99"> Spill</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">    """Styrer vinduet, spill-løkka, poeng og vanskelighetsgrad."""</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> __init__</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">):</span></span>
+<span class="line"><span style="color:#000000">        pg.init()</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.bredde = </span><span style="color:#098658">960</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.hoyde = </span><span style="color:#098658">540</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.fps = </span><span style="color:#098658">60</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.bakgrunn = </span><span style="color:#A31515">"#0b1030"</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.vindu = pg.display.set_mode((</span><span style="color:#0000FF">self</span><span style="color:#000000">.bredde, </span><span style="color:#0000FF">self</span><span style="color:#000000">.hoyde))</span></span>
+<span class="line"><span style="color:#000000">        pg.display.set_caption(</span><span style="color:#A31515">"Romskip"</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.klokke = pg.time.Clock()</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.stor_font = pg.font.Font(</span><span style="color:#0000FF">None</span><span style="color:#000000">, </span><span style="color:#098658">84</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.font = pg.font.Font(</span><span style="color:#0000FF">None</span><span style="color:#000000">, </span><span style="color:#098658">36</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.himmel = [[random.randrange(</span><span style="color:#0000FF">self</span><span style="color:#000000">.bredde), random.randrange(</span><span style="color:#0000FF">self</span><span style="color:#000000">.hoyde), random.randint(</span><span style="color:#098658">1</span><span style="color:#000000">, </span><span style="color:#098658">3</span><span style="color:#000000">)]</span></span>
+<span class="line"><span style="color:#AF00DB">                       for</span><span style="color:#000000"> _ </span><span style="color:#AF00DB">in</span><span style="color:#795E26"> range</span><span style="color:#000000">(</span><span style="color:#098658">90</span><span style="color:#000000">)]</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.rekord = </span><span style="color:#098658">0</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.er_i_gang = </span><span style="color:#0000FF">False</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.start_runde()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> start_runde</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Nullstiller alt før en ny runde."""</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.skip = Romskip(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.stjerner: list[Stjerne] = []</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.asteroider: list[Asteroide] = []</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.poeng = </span><span style="color:#098658">0</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.tid = </span><span style="color:#098658">0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> nivaa</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#267F99">int</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Spillet blir vanskeligere for hvert 100. poeng."""</span></span>
+<span class="line"><span style="color:#AF00DB">        return</span><span style="color:#098658"> 1</span><span style="color:#000000"> + </span><span style="color:#0000FF">self</span><span style="color:#000000">.poeng // </span><span style="color:#098658">100</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> lag_romting</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Lager nye stjerner og asteroider med jevne mellomrom."""</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.tid += </span><span style="color:#098658">1</span></span>
+<span class="line"><span style="color:#AF00DB">        if</span><span style="color:#0000FF"> self</span><span style="color:#000000">.tid % </span><span style="color:#098658">45</span><span style="color:#000000"> == </span><span style="color:#098658">0</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.stjerner.append(Stjerne(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, random.randint(</span><span style="color:#098658">30</span><span style="color:#000000">, </span><span style="color:#0000FF">self</span><span style="color:#000000">.bredde - </span><span style="color:#098658">30</span><span style="color:#000000">), </span><span style="color:#098658">4</span><span style="color:#000000">))</span></span>
+<span class="line"><span style="color:#000000">        mellomrom = </span><span style="color:#795E26">max</span><span style="color:#000000">(</span><span style="color:#098658">14</span><span style="color:#000000">, </span><span style="color:#098658">44</span><span style="color:#000000"> - </span><span style="color:#098658">5</span><span style="color:#000000"> * </span><span style="color:#0000FF">self</span><span style="color:#000000">.nivaa())</span></span>
+<span class="line"><span style="color:#AF00DB">        if</span><span style="color:#0000FF"> self</span><span style="color:#000000">.tid % mellomrom == </span><span style="color:#098658">0</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#000000">            x = random.randint(</span><span style="color:#098658">30</span><span style="color:#000000">, </span><span style="color:#0000FF">self</span><span style="color:#000000">.bredde - </span><span style="color:#098658">30</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#000000">            fart = random.randint(</span><span style="color:#098658">3</span><span style="color:#000000">, </span><span style="color:#098658">4</span><span style="color:#000000"> + </span><span style="color:#795E26">min</span><span style="color:#000000">(</span><span style="color:#0000FF">self</span><span style="color:#000000">.nivaa(), </span><span style="color:#098658">6</span><span style="color:#000000">))</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.asteroider.append(Asteroide(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, x, random.randint(</span><span style="color:#098658">34</span><span style="color:#000000">, </span><span style="color:#098658">74</span><span style="color:#000000">), fart))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> oppdater</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Flytter alt og sjekker kollisjoner."""</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.skip.styr()</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.lag_romting()</span></span>
+<span class="line"><span style="color:#AF00DB">        for</span><span style="color:#000000"> ting </span><span style="color:#AF00DB">in</span><span style="color:#0000FF"> self</span><span style="color:#000000">.stjerner + </span><span style="color:#0000FF">self</span><span style="color:#000000">.asteroider:</span></span>
+<span class="line"><span style="color:#000000">            ting.flytt()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#AF00DB">        for</span><span style="color:#000000"> stjerne </span><span style="color:#AF00DB">in</span><span style="color:#0000FF"> self</span><span style="color:#000000">.stjerner:</span></span>
+<span class="line"><span style="color:#AF00DB">            if</span><span style="color:#000000"> stjerne.rect.colliderect(</span><span style="color:#0000FF">self</span><span style="color:#000000">.skip.rect):</span></span>
+<span class="line"><span style="color:#0000FF">                self</span><span style="color:#000000">.poeng += stjerne.poeng</span></span>
+<span class="line"><span style="color:#AF00DB">        for</span><span style="color:#000000"> asteroide </span><span style="color:#AF00DB">in</span><span style="color:#0000FF"> self</span><span style="color:#000000">.asteroider:</span></span>
+<span class="line"><span style="color:#008000">            # Litt mindre treffområde, så spillet føles rettferdig</span></span>
+<span class="line"><span style="color:#AF00DB">            if</span><span style="color:#000000"> asteroide.rect.inflate(-</span><span style="color:#098658">14</span><span style="color:#000000">, -</span><span style="color:#098658">14</span><span style="color:#000000">).colliderect(</span><span style="color:#0000FF">self</span><span style="color:#000000">.skip.rect.inflate(-</span><span style="color:#098658">14</span><span style="color:#000000">, -</span><span style="color:#098658">8</span><span style="color:#000000">)):</span></span>
+<span class="line"><span style="color:#0000FF">                self</span><span style="color:#000000">.skip.ta_skade()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">        # Behold bare det som fortsatt er med i spillet</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.stjerner = [s </span><span style="color:#AF00DB">for</span><span style="color:#000000"> s </span><span style="color:#AF00DB">in</span><span style="color:#0000FF"> self</span><span style="color:#000000">.stjerner </span><span style="color:#AF00DB">if</span><span style="color:#0000FF"> not</span><span style="color:#000000"> s.er_ute() </span><span style="color:#0000FF">and</span><span style="color:#0000FF"> not</span><span style="color:#000000"> s.rect.colliderect(</span><span style="color:#0000FF">self</span><span style="color:#000000">.skip.rect)]</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.asteroider = [a </span><span style="color:#AF00DB">for</span><span style="color:#000000"> a </span><span style="color:#AF00DB">in</span><span style="color:#0000FF"> self</span><span style="color:#000000">.asteroider </span><span style="color:#AF00DB">if</span><span style="color:#0000FF"> not</span><span style="color:#000000"> a.er_ute()]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#AF00DB">        if</span><span style="color:#0000FF"> self</span><span style="color:#000000">.skip.liv == </span><span style="color:#098658">0</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.rekord = </span><span style="color:#795E26">max</span><span style="color:#000000">(</span><span style="color:#0000FF">self</span><span style="color:#000000">.rekord, </span><span style="color:#0000FF">self</span><span style="color:#000000">.poeng)</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.er_i_gang = </span><span style="color:#0000FF">False</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> skriv</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">, </span><span style="color:#001080">tekst</span><span style="color:#000000">: </span><span style="color:#267F99">str</span><span style="color:#000000">, </span><span style="color:#001080">font</span><span style="color:#000000">: pg.font.Font, </span><span style="color:#001080">farge</span><span style="color:#000000">: </span><span style="color:#267F99">str</span><span style="color:#000000">, </span><span style="color:#001080">y</span><span style="color:#000000">: </span><span style="color:#267F99">int</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Skriver tekst midt i vinduet."""</span></span>
+<span class="line"><span style="color:#000000">        bilde = font.render(tekst, </span><span style="color:#0000FF">True</span><span style="color:#000000">, farge)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.vindu.blit(bilde, bilde.get_rect(</span><span style="color:#001080">center</span><span style="color:#000000">=(</span><span style="color:#0000FF">self</span><span style="color:#000000">.bredde // </span><span style="color:#098658">2</span><span style="color:#000000">, y)))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> tegn_himmel</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Tegner stjernehimmelen. Store prikker flytter seg raskest."""</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.vindu.fill(</span><span style="color:#0000FF">self</span><span style="color:#000000">.bakgrunn)</span></span>
+<span class="line"><span style="color:#AF00DB">        for</span><span style="color:#000000"> prikk </span><span style="color:#AF00DB">in</span><span style="color:#0000FF"> self</span><span style="color:#000000">.himmel:</span></span>
+<span class="line"><span style="color:#000000">            prikk[</span><span style="color:#098658">1</span><span style="color:#000000">] = (prikk[</span><span style="color:#098658">1</span><span style="color:#000000">] + prikk[</span><span style="color:#098658">2</span><span style="color:#000000">]) % </span><span style="color:#0000FF">self</span><span style="color:#000000">.hoyde</span></span>
+<span class="line"><span style="color:#000000">            pg.draw.circle(</span><span style="color:#0000FF">self</span><span style="color:#000000">.vindu, </span><span style="color:#A31515">"#8f95d6"</span><span style="color:#000000">, prikk[:</span><span style="color:#098658">2</span><span style="color:#000000">], prikk[</span><span style="color:#098658">2</span><span style="color:#000000">])</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> tegn</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Tegner hele bildet på nytt."""</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.tegn_himmel()</span></span>
+<span class="line"><span style="color:#AF00DB">        for</span><span style="color:#000000"> ting </span><span style="color:#AF00DB">in</span><span style="color:#0000FF"> self</span><span style="color:#000000">.stjerner + </span><span style="color:#0000FF">self</span><span style="color:#000000">.asteroider:</span></span>
+<span class="line"><span style="color:#000000">            ting.tegn()</span></span>
+<span class="line"><span style="color:#AF00DB">        if</span><span style="color:#0000FF"> self</span><span style="color:#000000">.er_i_gang:</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.skip.tegn()</span></span>
+<span class="line"><span style="color:#000000">            status = </span><span style="color:#0000FF">f</span><span style="color:#A31515">"Poeng: </span><span style="color:#0000FF">{self</span><span style="color:#000000">.poeng</span><span style="color:#0000FF">}</span><span style="color:#A31515">    Liv: </span><span style="color:#0000FF">{self</span><span style="color:#000000">.skip.liv</span><span style="color:#0000FF">}</span><span style="color:#A31515">    Nivå: </span><span style="color:#0000FF">{self</span><span style="color:#000000">.nivaa()</span><span style="color:#0000FF">}</span><span style="color:#A31515">"</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.vindu.blit(</span><span style="color:#0000FF">self</span><span style="color:#000000">.font.render(status, </span><span style="color:#0000FF">True</span><span style="color:#000000">, </span><span style="color:#A31515">"white"</span><span style="color:#000000">), (</span><span style="color:#098658">20</span><span style="color:#000000">, </span><span style="color:#098658">18</span><span style="color:#000000">))</span></span>
+<span class="line"><span style="color:#AF00DB">        else</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.tegn_meny()</span></span>
+<span class="line"><span style="color:#000000">        pg.display.flip()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> tegn_meny</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Viser startbildet, eller resultatet etter en runde."""</span></span>
+<span class="line"><span style="color:#AF00DB">        if</span><span style="color:#0000FF"> self</span><span style="color:#000000">.tid == </span><span style="color:#098658">0</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.skriv(</span><span style="color:#A31515">"ROMSKIP"</span><span style="color:#000000">, </span><span style="color:#0000FF">self</span><span style="color:#000000">.stor_font, </span><span style="color:#A31515">"#ffd166"</span><span style="color:#000000">, </span><span style="color:#098658">180</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.skriv(</span><span style="color:#A31515">"Samle stjerner. Unngå asteroidene."</span><span style="color:#000000">, </span><span style="color:#0000FF">self</span><span style="color:#000000">.font, </span><span style="color:#A31515">"white"</span><span style="color:#000000">, </span><span style="color:#098658">260</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#AF00DB">        else</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.skriv(</span><span style="color:#0000FF">f</span><span style="color:#A31515">"</span><span style="color:#0000FF">{self</span><span style="color:#000000">.poeng</span><span style="color:#0000FF">}</span><span style="color:#A31515"> poeng"</span><span style="color:#000000">, </span><span style="color:#0000FF">self</span><span style="color:#000000">.stor_font, </span><span style="color:#A31515">"#ffd166"</span><span style="color:#000000">, </span><span style="color:#098658">180</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.skriv(</span><span style="color:#0000FF">f</span><span style="color:#A31515">"Rekord: </span><span style="color:#0000FF">{self</span><span style="color:#000000">.rekord</span><span style="color:#0000FF">}</span><span style="color:#A31515">"</span><span style="color:#000000">, </span><span style="color:#0000FF">self</span><span style="color:#000000">.font, </span><span style="color:#A31515">"white"</span><span style="color:#000000">, </span><span style="color:#098658">260</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.skriv(</span><span style="color:#A31515">"Styr med piltastene, eller hold inne der du vil fly"</span><span style="color:#000000">, </span><span style="color:#0000FF">self</span><span style="color:#000000">.font, </span><span style="color:#A31515">"#b9bce6"</span><span style="color:#000000">, </span><span style="color:#098658">320</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#0000FF">        self</span><span style="color:#000000">.skriv(</span><span style="color:#A31515">"Trykk mellomrom eller på skjermen for å starte"</span><span style="color:#000000">, </span><span style="color:#0000FF">self</span><span style="color:#000000">.font, </span><span style="color:#A31515">"#ff6b9d"</span><span style="color:#000000">, </span><span style="color:#098658">380</span><span style="color:#000000">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    def</span><span style="color:#795E26"> sjekk_hendelser</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#267F99">bool</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Leser hendelser. Returnerer False når spillet skal avsluttes."""</span></span>
+<span class="line"><span style="color:#AF00DB">        for</span><span style="color:#000000"> hendelse </span><span style="color:#AF00DB">in</span><span style="color:#000000"> pg.event.get():</span></span>
+<span class="line"><span style="color:#AF00DB">            if</span><span style="color:#000000"> hendelse.type == pg.QUIT:</span></span>
+<span class="line"><span style="color:#AF00DB">                return</span><span style="color:#0000FF"> False</span></span>
+<span class="line"><span style="color:#000000">            vil_starte = hendelse.type == pg.MOUSEBUTTONDOWN </span><span style="color:#0000FF">or</span><span style="color:#000000"> (</span></span>
+<span class="line"><span style="color:#000000">                hendelse.type == pg.KEYDOWN </span><span style="color:#0000FF">and</span><span style="color:#000000"> hendelse.key == pg.K_SPACE)</span></span>
+<span class="line"><span style="color:#AF00DB">            if</span><span style="color:#000000"> vil_starte </span><span style="color:#0000FF">and</span><span style="color:#0000FF"> not</span><span style="color:#0000FF"> self</span><span style="color:#000000">.er_i_gang:</span></span>
+<span class="line"><span style="color:#0000FF">                self</span><span style="color:#000000">.start_runde()</span></span>
+<span class="line"><span style="color:#0000FF">                self</span><span style="color:#000000">.er_i_gang = </span><span style="color:#0000FF">True</span></span>
+<span class="line"><span style="color:#AF00DB">        return</span><span style="color:#0000FF"> True</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">    async</span><span style="color:#0000FF"> def</span><span style="color:#795E26"> kjor</span><span style="color:#000000">(</span><span style="color:#001080">self</span><span style="color:#000000">) -> </span><span style="color:#0000FF">None</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#A31515">        """Spill-løkka."""</span></span>
+<span class="line"><span style="color:#000000">        fortsett = </span><span style="color:#0000FF">True</span></span>
+<span class="line"><span style="color:#AF00DB">        while</span><span style="color:#000000"> fortsett:</span></span>
+<span class="line"><span style="color:#000000">            fortsett = </span><span style="color:#0000FF">self</span><span style="color:#000000">.sjekk_hendelser()</span></span>
+<span class="line"><span style="color:#AF00DB">            if</span><span style="color:#0000FF"> self</span><span style="color:#000000">.er_i_gang:</span></span>
+<span class="line"><span style="color:#0000FF">                self</span><span style="color:#000000">.oppdater()</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.tegn()</span></span>
+<span class="line"><span style="color:#0000FF">            self</span><span style="color:#000000">.klokke.tick(</span><span style="color:#0000FF">self</span><span style="color:#000000">.fps)</span></span>
+<span class="line"><span style="color:#008000">            # Trengs bare for at spillet skal virke i nettleseren</span></span>
+<span class="line"><span style="color:#AF00DB">            await</span><span style="color:#000000"> asyncio.sleep(</span><span style="color:#098658">0</span><span style="color:#000000">)</span></span>
+<span class="line"><span style="color:#000000">        pg.quit()</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#AF00DB">if</span><span style="color:#001080"> __name__</span><span style="color:#000000"> == </span><span style="color:#A31515">"__main__"</span><span style="color:#000000">:</span></span>
+<span class="line"><span style="color:#000000">    asyncio.run(Spill().kjor())</span></span></code></pre>
+  </main>
+  <footer><p>Laget med KI, som et eksempel på høyt nivå i faget.</p></footer>
+</body>
+</html>

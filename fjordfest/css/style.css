@@ -1,0 +1,365 @@
+/* Farger for natt og dag */
+:root {
+  --bakgrunn: #0b1030;
+  --kort: #171d4a;
+  --tekst: #f5f3ff;
+  --svakTekst: #c3c6ee;
+  --farge: #ff6b9d;
+  --tekstPaaFarge: #1d0a18;
+  --pris: #ffc46b;
+}
+
+body.dag {
+  --bakgrunn: #fff8f0;
+  --kort: #ffffff;
+  --tekst: #1d1b3a;
+  --svakTekst: #55536f;
+  --farge: #b3154f;
+  --tekstPaaFarge: #ffffff;
+  --pris: #8f3d06;
+}
+
+/* Felles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  background-color: var(--bakgrunn);
+  color: var(--tekst);
+  transition: background-color 0.6s, color 0.6s;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 0.2rem solid var(--pris);
+  outline-offset: 0.2rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin: 0 0 1rem;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.6rem 1.2rem;
+  background-color: var(--kort);
+  transition: background-color 0.3s;
+}
+
+.storKnapp {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  border-radius: 2rem;
+  font-weight: 700;
+  text-decoration: none;
+  background-color: var(--farge);
+  color: var(--tekstPaaFarge);
+}
+
+/* Meny */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 5%;
+  background-color: var(--bakgrunn);
+  transition: background-color 0.6s;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+.logo {
+  display: none;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.1rem;
+}
+
+.logoSlutt {
+  color: var(--farge);
+}
+
+#temaKnapp {
+  margin-left: auto;
+}
+
+/* Toppbilde */
+header {
+  position: relative;
+  height: 75vh;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(#1a1147, #7b2d83 45%, #ff7e6b 78%, #ffc46b);
+}
+
+.sol {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background: radial-gradient(#fff3c4, #ffc46b 70%);
+  animation: glod 4s infinite alternate;
+}
+
+.fjell {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 62%;
+  background: url("../src/fjell_i_solnedgang.svg") center / 100% 100%;
+}
+
+.velkommen {
+  position: absolute;
+  left: 5%;
+  top: 12%;
+}
+
+.velkommen h1 {
+  margin: 0;
+  font-size: 3.5rem;
+  line-height: 1.1;
+}
+
+.velkommen p {
+  font-size: 1.3rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.velkommen .storKnapp {
+  background-color: white;
+  color: #7b2d83;
+}
+
+@keyframes glod {
+  from { box-shadow: 0 0 4rem #ffc46b; }
+  to { box-shadow: 0 0 8rem #ffdf9e; }
+}
+
+/* Artister */
+main {
+  padding: 2.5rem 5%;
+}
+
+.verktoylinje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter.valgt {
+  background-color: var(--farge);
+  color: var(--tekstPaaFarge);
+  font-weight: 700;
+}
+
+select,
+input {
+  padding: 0.6rem 1rem;
+  border: 0.1rem solid var(--svakTekst);
+  border-radius: 0.8rem;
+  background-color: var(--kort);
+}
+
+#artistliste {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.artist {
+  overflow: hidden;
+  border-radius: 1.2rem;
+  background-color: var(--kort);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, background-color 0.6s;
+}
+
+.artist:hover {
+  transform: translateY(-0.4rem);
+}
+
+.artist img {
+  display: block;
+  width: 100%;
+  height: 9rem;
+}
+
+.artistInfo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  padding: 1rem 1.2rem 1.2rem;
+}
+
+.artistInfo h3,
+.artistInfo p {
+  margin: 0;
+}
+
+.sjanger {
+  color: var(--svakTekst);
+}
+
+.pris {
+  color: var(--pris);
+  font-weight: 700;
+}
+
+.artistInfo button {
+  background-color: var(--farge);
+  color: var(--tekstPaaFarge);
+  font-weight: 700;
+}
+
+/* Handlekurv */
+#kurv {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+  background-color: var(--kort);
+  transition: background-color 0.6s;
+}
+
+#kurvliste {
+  max-height: 22rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#kurvliste li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+  border-bottom: 0.1rem solid var(--bakgrunn);
+}
+
+.kurvnavn {
+  margin-right: auto;
+}
+
+#kurvliste button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.8rem;
+  background-color: var(--bakgrunn);
+}
+
+#total {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+#bestilling {
+  display: grid;
+  gap: 0.8rem;
+}
+
+#melding {
+  min-height: 1.5rem;
+  margin: 0;
+}
+
+#melding.feil {
+  color: var(--farge);
+  font-weight: 700;
+}
+
+footer {
+  padding: 1.5rem 5%;
+  text-align: center;
+  color: var(--svakTekst);
+}
+
+/* Liggende skjerm, som PC */
+@media (orientation: landscape) {
+  .logo {
+    display: block;
+    margin-right: auto;
+  }
+
+  #temaKnapp {
+    margin-left: 0;
+  }
+
+  nav {
+    gap: 2rem;
+  }
+
+  .sol {
+    left: 62%;
+    top: 30%;
+    width: 12rem;
+    height: 12rem;
+  }
+
+  .velkommen h1 {
+    font-size: 5.5rem;
+  }
+
+  .sortering {
+    margin-left: auto;
+  }
+
+  #artistliste {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #bestilling {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+
+  #melding {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mindre bevegelse for dem som har valgt det på maskinen sin */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sol {
+    animation: none;
+  }
+}

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fjordfest - koden</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="kodeside">
+    <p><a href="../index.html#eksempler">Tilbake til eksemplene</a></p>
+    <p class="merke it1">IT1</p>
+    <h1>Fjordfest</h1>
+    <p>Siden består av tre filer: HTML er innholdet, CSS er utseendet, og JavaScript er det som skjer. Kurven lagres i nettleseren din. I faget lærer du også å hente og lagre data i en database på nett.</p><p><a class="knapp hoved" href="index.html">Åpne siden</a></p>
+    <h2>index.html</h2>
+    <pre class="shiki light-plus" style="background-color:#FFFFFF;color:#000000" tabindex="0" aria-label="Koden i index.html"><code><span class="line"><span style="color:#800000">&#x3C;!DOCTYPE</span><span style="color:#E50000"> html</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">&#x3C;html</span><span style="color:#E50000"> lang</span><span style="color:#000000">=</span><span style="color:#0000FF">"no"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">&#x3C;head></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;meta</span><span style="color:#E50000"> charset</span><span style="color:#000000">=</span><span style="color:#0000FF">"UTF-8"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;meta</span><span style="color:#E50000"> name</span><span style="color:#000000">=</span><span style="color:#0000FF">"viewport"</span><span style="color:#E50000"> content</span><span style="color:#000000">=</span><span style="color:#0000FF">"width=device-width, initial-scale=1"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;title></span><span style="color:#000000">Fjordfest - velg konsertene dine</span><span style="color:#800000">&#x3C;/title></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;link</span><span style="color:#E50000"> rel</span><span style="color:#000000">=</span><span style="color:#0000FF">"stylesheet"</span><span style="color:#E50000"> href</span><span style="color:#000000">=</span><span style="color:#0000FF">"css/style.css"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;script</span><span style="color:#E50000"> src</span><span style="color:#000000FF">=</span><span style="color:#0000FF">"script/script.js"</span><span style="color:#E50000"> defer</span><span style="color:#800000">>&#x3C;/script></span></span>
+<span class="line"><span style="color:#800000">&#x3C;/head></span></span>
+<span class="line"><span style="color:#800000">&#x3C;body></span></span>
+<span class="line"><span style="color:#008000">  &#x3C;!-- Meny --></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;nav></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;a</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"logo"</span><span style="color:#E50000"> href</span><span style="color:#000000">=</span><span style="color:#0000FF">"#toppen"</span><span style="color:#800000">></span><span style="color:#000000">FJORD</span><span style="color:#800000">&#x3C;span</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"logoSlutt"</span><span style="color:#800000">></span><span style="color:#000000">FEST</span><span style="color:#800000">&#x3C;/span>&#x3C;/a></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;a</span><span style="color:#E50000"> href</span><span style="color:#000000">=</span><span style="color:#0000FF">"#program"</span><span style="color:#800000">></span><span style="color:#000000">Program</span><span style="color:#800000">&#x3C;/a></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;a</span><span style="color:#E50000"> href</span><span style="color:#000000">=</span><span style="color:#0000FF">"#kurv"</span><span style="color:#800000">></span><span style="color:#000000">Kurv (</span><span style="color:#800000">&#x3C;span</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"antallIKurv"</span><span style="color:#800000">></span><span style="color:#000000">0</span><span style="color:#800000">&#x3C;/span></span><span style="color:#000000">)</span><span style="color:#800000">&#x3C;/a></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;button</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"temaKnapp"</span><span style="color:#800000">></span><span style="color:#000000">Dag</span><span style="color:#800000">&#x3C;/button></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;/nav></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">  &#x3C;!-- Toppbilde --></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;header</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"toppen"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;div</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"sol"</span><span style="color:#800000">>&#x3C;/div></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;div</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"fjell"</span><span style="color:#800000">>&#x3C;/div></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;div</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"velkommen"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;h1></span><span style="color:#000000">Fjordfest</span><span style="color:#800000">&#x3C;/h1></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;p></span><span style="color:#000000">To dager med musikk ved vannet</span><span style="color:#800000">&#x3C;/p></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;a</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"storKnapp"</span><span style="color:#E50000"> href</span><span style="color:#000000">=</span><span style="color:#0000FF">"#program"</span><span style="color:#800000">></span><span style="color:#000000">Se programmet</span><span style="color:#800000">&#x3C;/a></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;/div></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;/header></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  &#x3C;main></span></span>
+<span class="line"><span style="color:#008000">    &#x3C;!-- Artister --></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;section</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"program"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;h2></span><span style="color:#000000">Hvem vil du høre?</span><span style="color:#800000">&#x3C;/h2></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;div</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"verktoylinje"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">        &#x3C;button</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"filter valgt"</span><span style="color:#E50000"> data-dag</span><span style="color:#000000">=</span><span style="color:#0000FF">"Alle"</span><span style="color:#800000">></span><span style="color:#000000">Alle</span><span style="color:#800000">&#x3C;/button></span></span>
+<span class="line"><span style="color:#800000">        &#x3C;button</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"filter"</span><span style="color:#E50000"> data-dag</span><span style="color:#000000">=</span><span style="color:#0000FF">"Fredag"</span><span style="color:#800000">></span><span style="color:#000000">Fredag</span><span style="color:#800000">&#x3C;/button></span></span>
+<span class="line"><span style="color:#800000">        &#x3C;button</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"filter"</span><span style="color:#E50000"> data-dag</span><span style="color:#000000">=</span><span style="color:#0000FF">"Lørdag"</span><span style="color:#800000">></span><span style="color:#000000">Lørdag</span><span style="color:#800000">&#x3C;/button></span></span>
+<span class="line"><span style="color:#800000">        &#x3C;label</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"sortering"</span><span style="color:#E50000"> for</span><span style="color:#000000">=</span><span style="color:#0000FF">"sortering"</span><span style="color:#800000">></span><span style="color:#000000">Sorter:</span></span>
+<span class="line"><span style="color:#800000">          &#x3C;select</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"sortering"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">            &#x3C;option</span><span style="color:#E50000"> value</span><span style="color:#000000">=</span><span style="color:#0000FF">"navnStigende"</span><span style="color:#800000">></span><span style="color:#000000">Navn, A til Å</span><span style="color:#800000">&#x3C;/option></span></span>
+<span class="line"><span style="color:#800000">            &#x3C;option</span><span style="color:#E50000"> value</span><span style="color:#000000">=</span><span style="color:#0000FF">"navnSynkende"</span><span style="color:#800000">></span><span style="color:#000000">Navn, Å til A</span><span style="color:#800000">&#x3C;/option></span></span>
+<span class="line"><span style="color:#800000">            &#x3C;option</span><span style="color:#E50000"> value</span><span style="color:#000000">=</span><span style="color:#0000FF">"prisStigende"</span><span style="color:#800000">></span><span style="color:#000000">Pris, lav til høy</span><span style="color:#800000">&#x3C;/option></span></span>
+<span class="line"><span style="color:#800000">            &#x3C;option</span><span style="color:#E50000"> value</span><span style="color:#000000">=</span><span style="color:#0000FF">"prisSynkende"</span><span style="color:#800000">></span><span style="color:#000000">Pris, høy til lav</span><span style="color:#800000">&#x3C;/option></span></span>
+<span class="line"><span style="color:#800000">          &#x3C;/select></span></span>
+<span class="line"><span style="color:#800000">        &#x3C;/label></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;/div></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;div</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"artistliste"</span><span style="color:#800000">>&#x3C;/div></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;/section></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">    &#x3C;!-- Handlekurv --></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;section</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"kurv"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;h2></span><span style="color:#000000">Kurven din</span><span style="color:#800000">&#x3C;/h2></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;ul</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"kurvliste"</span><span style="color:#800000">>&#x3C;/ul></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;p</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"total"</span><span style="color:#800000">>&#x3C;/p></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;form</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"bestilling"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">        &#x3C;label</span><span style="color:#E50000"> for</span><span style="color:#000000">=</span><span style="color:#0000FF">"kallenavn"</span><span style="color:#800000">></span><span style="color:#000000">Kallenavn på bestillingen</span><span style="color:#800000">&#x3C;/label></span></span>
+<span class="line"><span style="color:#800000">        &#x3C;input</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"kallenavn"</span><span style="color:#E50000"> type</span><span style="color:#000000">=</span><span style="color:#0000FF">"text"</span><span style="color:#E50000"> maxlength</span><span style="color:#000000">=</span><span style="color:#0000FF">"20"</span><span style="color:#E50000"> autocomplete</span><span style="color:#000000">=</span><span style="color:#0000FF">"off"</span><span style="color:#800000">></span></span>
+<span class="line"><span style="color:#800000">        &#x3C;button</span><span style="color:#E50000"> class</span><span style="color:#000000">=</span><span style="color:#0000FF">"storKnapp"</span><span style="color:#E50000"> type</span><span style="color:#000000">=</span><span style="color:#0000FF">"submit"</span><span style="color:#800000">></span><span style="color:#000000">Bestill</span><span style="color:#800000">&#x3C;/button></span></span>
+<span class="line"><span style="color:#800000">        &#x3C;p</span><span style="color:#E50000"> id</span><span style="color:#000000">=</span><span style="color:#0000FF">"melding"</span><span style="color:#E50000"> role</span><span style="color:#000000">=</span><span style="color:#0000FF">"status"</span><span style="color:#800000">>&#x3C;/p></span></span>
+<span class="line"><span style="color:#800000">      &#x3C;/form></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;/section></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;/main></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  &#x3C;footer></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;p></span><span style="color:#000000">Fjordfest finnes ikke. Siden er et eksempel fra IT1, og ingenting blir kjøpt.</span><span style="color:#800000">&#x3C;/p></span></span>
+<span class="line"><span style="color:#800000">    &#x3C;p>&#x3C;a</span><span style="color:#E50000"> href</span><span style="color:#000000">=</span><span style="color:#0000FF">"../index.html"</span><span style="color:#800000">></span><span style="color:#000000">Tilbake til fagene</span><span style="color:#800000">&#x3C;/a></span><span style="color:#000000"> · </span><span style="color:#800000">&#x3C;a</span><span style="color:#E50000"> href</span><span style="color:#000000">=</span><span style="color:#0000FF">"kode.html"</span><span style="color:#800000">></span><span style="color:#000000">Se koden</span><span style="color:#800000">&#x3C;/a>&#x3C;/p></span></span>
+<span class="line"><span style="color:#800000">  &#x3C;/footer></span></span>
+<span class="line"><span style="color:#800000">&#x3C;/body></span></span>
+<span class="line"><span style="color:#800000">&#x3C;/html></span></span></code></pre>
+    <h2>style.css</h2>
+    <pre class="shiki light-plus" style="background-color:#FFFFFF;color:#000000" tabindex="0" aria-label="Koden i css/style.css"><code><span class="line"><span style="color:#008000">/* Farger for natt og dag */</span></span>
+<span class="line"><span style="color:#800000">:root</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  --bakgrunn</span><span style="color:#000000">: </span><span style="color:#0451A5">#0b1030</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --kort</span><span style="color:#000000">: </span><span style="color:#0451A5">#171d4a</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --tekst</span><span style="color:#000000">: </span><span style="color:#0451A5">#f5f3ff</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --svakTekst</span><span style="color:#000000">: </span><span style="color:#0451A5">#c3c6ee</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --farge</span><span style="color:#000000">: </span><span style="color:#0451A5">#ff6b9d</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --tekstPaaFarge</span><span style="color:#000000">: </span><span style="color:#0451A5">#1d0a18</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --pris</span><span style="color:#000000">: </span><span style="color:#0451A5">#ffc46b</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">body.dag</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  --bakgrunn</span><span style="color:#000000">: </span><span style="color:#0451A5">#fff8f0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --kort</span><span style="color:#000000">: </span><span style="color:#0451A5">#ffffff</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --tekst</span><span style="color:#000000">: </span><span style="color:#0451A5">#1d1b3a</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --svakTekst</span><span style="color:#000000">: </span><span style="color:#0451A5">#55536f</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --farge</span><span style="color:#000000">: </span><span style="color:#0451A5">#b3154f</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --tekstPaaFarge</span><span style="color:#000000">: </span><span style="color:#0451A5">#ffffff</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  --pris</span><span style="color:#000000">: </span><span style="color:#0451A5">#8f3d06</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">/* Felles */</span></span>
+<span class="line"><span style="color:#800000">*</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  box-sizing</span><span style="color:#000000">: </span><span style="color:#0451A5">border-box</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">html</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  scroll-behavior</span><span style="color:#000000">: </span><span style="color:#0451A5">smooth</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  scroll-padding-top</span><span style="color:#000000">: </span><span style="color:#098658">5rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">body</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  margin</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  font-family</span><span style="color:#000000">: </span><span style="color:#A31515">"Segoe UI"</span><span style="color:#000000">, </span><span style="color:#0451A5">Arial</span><span style="color:#000000">, </span><span style="color:#0451A5">sans-serif</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  line-height</span><span style="color:#000000">: </span><span style="color:#098658">1.5</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--bakgrunn</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--tekst</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  transition</span><span style="color:#000000">: background-color </span><span style="color:#098658">0.6s</span><span style="color:#000000">, </span><span style="color:#0451A5">color</span><span style="color:#098658"> 0.6s</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">a</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#0451A5">inherit</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">a:focus-visible</span><span style="color:#000000">,</span></span>
+<span class="line"><span style="color:#800000">button:focus-visible</span><span style="color:#000000">,</span></span>
+<span class="line"><span style="color:#800000">select:focus-visible</span><span style="color:#000000">,</span></span>
+<span class="line"><span style="color:#800000">input:focus-visible</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  outline</span><span style="color:#000000">: </span><span style="color:#098658">0.2rem</span><span style="color:#0451A5"> solid</span><span style="color:#795E26"> var</span><span style="color:#000000">(</span><span style="color:#E50000">--pris</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  outline-offset</span><span style="color:#000000">: </span><span style="color:#098658">0.2rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">h2</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  font-size</span><span style="color:#000000">: </span><span style="color:#098658">2rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  margin</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#098658"> 0</span><span style="color:#098658"> 1rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">button</span><span style="color:#000000">,</span></span>
+<span class="line"><span style="color:#800000">select</span><span style="color:#000000">,</span></span>
+<span class="line"><span style="color:#800000">input</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  font</span><span style="color:#000000">: </span><span style="color:#0451A5">inherit</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#0451A5">inherit</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">button</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  cursor</span><span style="color:#000000">: </span><span style="color:#0451A5">pointer</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  border</span><span style="color:#000000">: </span><span style="color:#0451A5">none</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  border-radius</span><span style="color:#000000">: </span><span style="color:#098658">2rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">0.6rem</span><span style="color:#098658"> 1.2rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--kort</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  transition</span><span style="color:#000000">: background-color </span><span style="color:#098658">0.3s</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.storKnapp</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  display</span><span style="color:#000000">: </span><span style="color:#0451A5">inline-block</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">0.9rem</span><span style="color:#098658"> 2rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  border-radius</span><span style="color:#000000">: </span><span style="color:#098658">2rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  font-weight</span><span style="color:#000000">: </span><span style="color:#098658">700</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  text-decoration</span><span style="color:#000000">: </span><span style="color:#0451A5">none</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--farge</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--tekstPaaFarge</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">/* Meny */</span></span>
+<span class="line"><span style="color:#800000">nav</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  position</span><span style="color:#000000">: </span><span style="color:#0451A5">sticky</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  top</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  z-index</span><span style="color:#000000">: </span><span style="color:#098658">2</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  display</span><span style="color:#000000">: </span><span style="color:#0451A5">flex</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  align-items</span><span style="color:#000000">: </span><span style="color:#0451A5">center</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  gap</span><span style="color:#000000">: </span><span style="color:#098658">1rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">0.8rem</span><span style="color:#098658"> 5%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--bakgrunn</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  transition</span><span style="color:#000000">: background-color </span><span style="color:#098658">0.6s</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">nav</span><span style="color:#800000"> a</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  text-decoration</span><span style="color:#000000">: </span><span style="color:#0451A5">none</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.logo</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  display</span><span style="color:#000000">: </span><span style="color:#0451A5">none</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  font-size</span><span style="color:#000000">: </span><span style="color:#098658">1.5rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  font-weight</span><span style="color:#000000">: </span><span style="color:#098658">800</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  letter-spacing</span><span style="color:#000000">: </span><span style="color:#098658">0.1rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.logoSlutt</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--farge</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">#temaKnapp</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  margin-left</span><span style="color:#000000">: </span><span style="color:#0451A5">auto</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">/* Toppbilde */</span></span>
+<span class="line"><span style="color:#800000">header</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  position</span><span style="color:#000000">: </span><span style="color:#0451A5">relative</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  height</span><span style="color:#000000">: </span><span style="color:#098658">75vh</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  overflow</span><span style="color:#000000">: </span><span style="color:#0451A5">hidden</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#0451A5">white</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background</span><span style="color:#000000">: </span><span style="color:#795E26">linear-gradient</span><span style="color:#000000">(</span><span style="color:#0451A5">#1a1147</span><span style="color:#000000">, </span><span style="color:#0451A5">#7b2d83</span><span style="color:#098658"> 45%</span><span style="color:#000000">, </span><span style="color:#0451A5">#ff7e6b</span><span style="color:#098658"> 78%</span><span style="color:#000000">, </span><span style="color:#0451A5">#ffc46b</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.sol</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  position</span><span style="color:#000000">: </span><span style="color:#0451A5">absolute</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  left</span><span style="color:#000000">: </span><span style="color:#098658">50%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  top</span><span style="color:#000000">: </span><span style="color:#098658">46%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  width</span><span style="color:#000000">: </span><span style="color:#098658">8rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  height</span><span style="color:#000000">: </span><span style="color:#098658">8rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  border-radius</span><span style="color:#000000">: </span><span style="color:#098658">50%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background</span><span style="color:#000000">: </span><span style="color:#795E26">radial-gradient</span><span style="color:#000000">(</span><span style="color:#0451A5">#fff3c4</span><span style="color:#000000">, </span><span style="color:#0451A5">#ffc46b</span><span style="color:#098658"> 70%</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  animation</span><span style="color:#000000">: glod </span><span style="color:#098658">4s</span><span style="color:#0451A5"> infinite</span><span style="color:#0451A5"> alternate</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.fjell</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  position</span><span style="color:#000000">: </span><span style="color:#0451A5">absolute</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  bottom</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  width</span><span style="color:#000000">: </span><span style="color:#098658">100%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  height</span><span style="color:#000000">: </span><span style="color:#098658">62%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background</span><span style="color:#000000">: </span><span style="color:#795E26">url</span><span style="color:#000000">(</span><span style="color:#A31515">"../src/fjell_i_solnedgang.svg"</span><span style="color:#000000">) </span><span style="color:#0451A5">center</span><span style="color:#000000"> / </span><span style="color:#098658">100%</span><span style="color:#098658"> 100%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.velkommen</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  position</span><span style="color:#000000">: </span><span style="color:#0451A5">absolute</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  left</span><span style="color:#000000">: </span><span style="color:#098658">5%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  top</span><span style="color:#000000">: </span><span style="color:#098658">12%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.velkommen</span><span style="color:#800000"> h1</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  margin</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  font-size</span><span style="color:#000000">: </span><span style="color:#098658">3.5rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  line-height</span><span style="color:#000000">: </span><span style="color:#098658">1.1</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.velkommen</span><span style="color:#800000"> p</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  font-size</span><span style="color:#000000">: </span><span style="color:#098658">1.3rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  margin</span><span style="color:#000000">: </span><span style="color:#098658">0.5rem</span><span style="color:#098658"> 0</span><span style="color:#098658"> 1.5rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.velkommen</span><span style="color:#800000"> .storKnapp</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#0451A5">white</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#0451A5">#7b2d83</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#AF00DB">@keyframes</span><span style="color:#E50000"> glod</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#000000">  from { </span><span style="color:#E50000">box-shadow</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#098658"> 0</span><span style="color:#098658"> 4rem</span><span style="color:#0451A5"> #ffc46b</span><span style="color:#000000">; }</span></span>
+<span class="line"><span style="color:#000000">  to { </span><span style="color:#E50000">box-shadow</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#098658"> 0</span><span style="color:#098658"> 8rem</span><span style="color:#0451A5"> #ffdf9e</span><span style="color:#000000">; }</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">/* Artister */</span></span>
+<span class="line"><span style="color:#800000">main</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">2.5rem</span><span style="color:#098658"> 5%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.verktoylinje</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  display</span><span style="color:#000000">: </span><span style="color:#0451A5">flex</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  flex-wrap</span><span style="color:#000000">: </span><span style="color:#0451A5">wrap</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  align-items</span><span style="color:#000000">: </span><span style="color:#0451A5">center</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  gap</span><span style="color:#000000">: </span><span style="color:#098658">0.8rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  margin-bottom</span><span style="color:#000000">: </span><span style="color:#098658">1.5rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.filter.valgt</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--farge</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--tekstPaaFarge</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  font-weight</span><span style="color:#000000">: </span><span style="color:#098658">700</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">select</span><span style="color:#000000">,</span></span>
+<span class="line"><span style="color:#800000">input</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">0.6rem</span><span style="color:#098658"> 1rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  border</span><span style="color:#000000">: </span><span style="color:#098658">0.1rem</span><span style="color:#0451A5"> solid</span><span style="color:#795E26"> var</span><span style="color:#000000">(</span><span style="color:#E50000">--svakTekst</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  border-radius</span><span style="color:#000000">: </span><span style="color:#098658">0.8rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--kort</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">#artistliste</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  display</span><span style="color:#000000">: </span><span style="color:#0451A5">grid</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  grid-template-columns</span><span style="color:#000000">: </span><span style="color:#098658">1fr</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  gap</span><span style="color:#000000">: </span><span style="color:#098658">1.5rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.artist</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  overflow</span><span style="color:#000000">: </span><span style="color:#0451A5">hidden</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  border-radius</span><span style="color:#000000">: </span><span style="color:#098658">1.2rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--kort</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  box-shadow</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#098658"> 0.5rem</span><span style="color:#098658"> 1.5rem</span><span style="color:#795E26"> rgba</span><span style="color:#000000">(</span><span style="color:#098658">0</span><span style="color:#000000">, </span><span style="color:#098658">0</span><span style="color:#000000">, </span><span style="color:#098658">0</span><span style="color:#000000">, </span><span style="color:#098658">0.2</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  transition</span><span style="color:#000000">: transform </span><span style="color:#098658">0.3s</span><span style="color:#000000">, background-color </span><span style="color:#098658">0.6s</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.artist:hover</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  transform</span><span style="color:#000000">: </span><span style="color:#795E26">translateY</span><span style="color:#000000">(</span><span style="color:#098658">-0.4rem</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.artist</span><span style="color:#800000"> img</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  display</span><span style="color:#000000">: </span><span style="color:#0451A5">block</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  width</span><span style="color:#000000">: </span><span style="color:#098658">100%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  height</span><span style="color:#000000">: </span><span style="color:#098658">9rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.artistInfo</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  display</span><span style="color:#000000">: </span><span style="color:#0451A5">grid</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  grid-template-columns</span><span style="color:#000000">: </span><span style="color:#098658">1fr</span><span style="color:#0451A5"> auto</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  align-items</span><span style="color:#000000">: </span><span style="color:#0451A5">center</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  gap</span><span style="color:#000000">: </span><span style="color:#098658">0.2rem</span><span style="color:#098658"> 1rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">1rem</span><span style="color:#098658"> 1.2rem</span><span style="color:#098658"> 1.2rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.artistInfo</span><span style="color:#800000"> h3</span><span style="color:#000000">,</span></span>
+<span class="line"><span style="color:#800000">.artistInfo</span><span style="color:#800000"> p</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  margin</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.sjanger</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--svakTekst</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.pris</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--pris</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  font-weight</span><span style="color:#000000">: </span><span style="color:#098658">700</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.artistInfo</span><span style="color:#800000"> button</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--farge</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--tekstPaaFarge</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  font-weight</span><span style="color:#000000">: </span><span style="color:#098658">700</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">/* Handlekurv */</span></span>
+<span class="line"><span style="color:#800000">#kurv</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  margin-top</span><span style="color:#000000">: </span><span style="color:#098658">3rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">1.5rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  border-radius</span><span style="color:#000000">: </span><span style="color:#098658">1.2rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--kort</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  transition</span><span style="color:#000000">: background-color </span><span style="color:#098658">0.6s</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">#kurvliste</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  max-height</span><span style="color:#000000">: </span><span style="color:#098658">22rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  overflow-y</span><span style="color:#000000">: </span><span style="color:#0451A5">auto</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  margin</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  list-style</span><span style="color:#000000">: </span><span style="color:#0451A5">none</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">#kurvliste</span><span style="color:#800000"> li</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  display</span><span style="color:#000000">: </span><span style="color:#0451A5">flex</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  align-items</span><span style="color:#000000">: </span><span style="color:#0451A5">center</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  gap</span><span style="color:#000000">: </span><span style="color:#098658">0.6rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">0.6rem</span><span style="color:#098658"> 0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  border-bottom</span><span style="color:#000000">: </span><span style="color:#098658">0.1rem</span><span style="color:#0451A5"> solid</span><span style="color:#795E26"> var</span><span style="color:#000000">(</span><span style="color:#E50000">--bakgrunn</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">.kurvnavn</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  margin-right</span><span style="color:#000000">: </span><span style="color:#0451A5">auto</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">#kurvliste</span><span style="color:#800000"> button</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  min-width</span><span style="color:#000000">: </span><span style="color:#098658">2.75rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  min-height</span><span style="color:#000000">: </span><span style="color:#098658">2.75rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">0.3rem</span><span style="color:#098658"> 0.8rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  background-color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--bakgrunn</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">#total</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  font-size</span><span style="color:#000000">: </span><span style="color:#098658">1.4rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  font-weight</span><span style="color:#000000">: </span><span style="color:#098658">700</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">#bestilling</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  display</span><span style="color:#000000">: </span><span style="color:#0451A5">grid</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  gap</span><span style="color:#000000">: </span><span style="color:#098658">0.8rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">#melding</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  min-height</span><span style="color:#000000">: </span><span style="color:#098658">1.5rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  margin</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">#melding.feil</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--farge</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#E50000">  font-weight</span><span style="color:#000000">: </span><span style="color:#098658">700</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">footer</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">  padding</span><span style="color:#000000">: </span><span style="color:#098658">1.5rem</span><span style="color:#098658"> 5%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  text-align</span><span style="color:#000000">: </span><span style="color:#0451A5">center</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">  color</span><span style="color:#000000">: </span><span style="color:#795E26">var</span><span style="color:#000000">(</span><span style="color:#E50000">--svakTekst</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">/* Liggende skjerm, som PC */</span></span>
+<span class="line"><span style="color:#AF00DB">@media</span><span style="color:#000000"> (</span><span style="color:#E50000">orientation</span><span style="color:#000000">: </span><span style="color:#0451A5">landscape</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#800000">  .logo</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    display</span><span style="color:#000000">: </span><span style="color:#0451A5">block</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">    margin-right</span><span style="color:#000000">: </span><span style="color:#0451A5">auto</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  #temaKnapp</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    margin-left</span><span style="color:#000000">: </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  nav</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    gap</span><span style="color:#000000">: </span><span style="color:#098658">2rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  .sol</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    left</span><span style="color:#000000">: </span><span style="color:#098658">62%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">    top</span><span style="color:#000000">: </span><span style="color:#098658">30%</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">    width</span><span style="color:#000000">: </span><span style="color:#098658">12rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">    height</span><span style="color:#000000">: </span><span style="color:#098658">12rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  .velkommen</span><span style="color:#800000"> h1</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    font-size</span><span style="color:#000000">: </span><span style="color:#098658">5.5rem</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  .sortering</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    margin-left</span><span style="color:#000000">: </span><span style="color:#0451A5">auto</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  #artistliste</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    grid-template-columns</span><span style="color:#000000">: </span><span style="color:#795E26">repeat</span><span style="color:#000000">(</span><span style="color:#098658">3</span><span style="color:#000000">, </span><span style="color:#098658">1fr</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  #bestilling</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    grid-template-columns</span><span style="color:#000000">: </span><span style="color:#0451A5">auto</span><span style="color:#098658"> 1fr</span><span style="color:#0451A5"> auto</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#E50000">    align-items</span><span style="color:#000000">: </span><span style="color:#0451A5">center</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  #melding</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    grid-column</span><span style="color:#000000">: </span><span style="color:#098658">1</span><span style="color:#000000"> / </span><span style="color:#098658">-1</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">/* Mindre bevegelse for dem som har valgt det på maskinen sin */</span></span>
+<span class="line"><span style="color:#AF00DB">@media</span><span style="color:#000000"> (prefers-reduced-motion: reduce) {</span></span>
+<span class="line"><span style="color:#800000">  html</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    scroll-behavior</span><span style="color:#000000">: </span><span style="color:#0451A5">auto</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#800000">  .sol</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#E50000">    animation</span><span style="color:#000000">: </span><span style="color:#0451A5">none</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"><span style="color:#000000">}</span></span></code></pre>
+    <h2>script.js</h2>
+    <pre class="shiki light-plus" style="background-color:#FFFFFF;color:#000000" tabindex="0" aria-label="Koden i script/script.js"><code><span class="line"><span style="color:#A31515">"use strict"</span><span style="color:#000000">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Artistene. I faget hentes slike data fra en database på nett</span></span>
+<span class="line"><span style="color:#0000FF">const</span><span style="color:#0070C1"> artister</span><span style="color:#000000"> = [</span></span>
+<span class="line"><span style="color:#000000">  { </span><span style="color:#001080">navn:</span><span style="color:#A31515"> "Nattbuss"</span><span style="color:#000000">, </span><span style="color:#001080">dag:</span><span style="color:#A31515"> "Fredag"</span><span style="color:#000000">, </span><span style="color:#001080">sjanger:</span><span style="color:#A31515"> "Elektronika"</span><span style="color:#000000">, </span><span style="color:#001080">pris:</span><span style="color:#098658"> 290</span><span style="color:#000000">, </span><span style="color:#001080">bilde:</span><span style="color:#A31515"> "nattbuss_lydboelger.svg"</span><span style="color:#000000">, </span><span style="color:#001080">antall:</span><span style="color:#098658"> 0</span><span style="color:#000000"> },</span></span>
+<span class="line"><span style="color:#000000">  { </span><span style="color:#001080">navn:</span><span style="color:#A31515"> "Måkene"</span><span style="color:#000000">, </span><span style="color:#001080">dag:</span><span style="color:#A31515"> "Lørdag"</span><span style="color:#000000">, </span><span style="color:#001080">sjanger:</span><span style="color:#A31515"> "Indie"</span><span style="color:#000000">, </span><span style="color:#001080">pris:</span><span style="color:#098658"> 240</span><span style="color:#000000">, </span><span style="color:#001080">bilde:</span><span style="color:#A31515"> "maakene_lydboelger.svg"</span><span style="color:#000000">, </span><span style="color:#001080">antall:</span><span style="color:#098658"> 0</span><span style="color:#000000"> },</span></span>
+<span class="line"><span style="color:#000000">  { </span><span style="color:#001080">navn:</span><span style="color:#A31515"> "Lys i mars"</span><span style="color:#000000">, </span><span style="color:#001080">dag:</span><span style="color:#A31515"> "Fredag"</span><span style="color:#000000">, </span><span style="color:#001080">sjanger:</span><span style="color:#A31515"> "Pop"</span><span style="color:#000000">, </span><span style="color:#001080">pris:</span><span style="color:#098658"> 350</span><span style="color:#000000">, </span><span style="color:#001080">bilde:</span><span style="color:#A31515"> "lys_i_mars_lydboelger.svg"</span><span style="color:#000000">, </span><span style="color:#001080">antall:</span><span style="color:#098658"> 0</span><span style="color:#000000"> },</span></span>
+<span class="line"><span style="color:#000000">  { </span><span style="color:#001080">navn:</span><span style="color:#A31515"> "Betong"</span><span style="color:#000000">, </span><span style="color:#001080">dag:</span><span style="color:#A31515"> "Lørdag"</span><span style="color:#000000">, </span><span style="color:#001080">sjanger:</span><span style="color:#A31515"> "Rap"</span><span style="color:#000000">, </span><span style="color:#001080">pris:</span><span style="color:#098658"> 320</span><span style="color:#000000">, </span><span style="color:#001080">bilde:</span><span style="color:#A31515"> "betong_lydboelger.svg"</span><span style="color:#000000">, </span><span style="color:#001080">antall:</span><span style="color:#098658"> 0</span><span style="color:#000000"> },</span></span>
+<span class="line"><span style="color:#000000">  { </span><span style="color:#001080">navn:</span><span style="color:#A31515"> "Bølgelengde"</span><span style="color:#000000">, </span><span style="color:#001080">dag:</span><span style="color:#A31515"> "Lørdag"</span><span style="color:#000000">, </span><span style="color:#001080">sjanger:</span><span style="color:#A31515"> "Synth"</span><span style="color:#000000">, </span><span style="color:#001080">pris:</span><span style="color:#098658"> 210</span><span style="color:#000000">, </span><span style="color:#001080">bilde:</span><span style="color:#A31515"> "boelgelengde_lydboelger.svg"</span><span style="color:#000000">, </span><span style="color:#001080">antall:</span><span style="color:#098658"> 0</span><span style="color:#000000"> },</span></span>
+<span class="line"><span style="color:#000000">  { </span><span style="color:#001080">navn:</span><span style="color:#A31515"> "Tante Torden"</span><span style="color:#000000">, </span><span style="color:#001080">dag:</span><span style="color:#A31515"> "Fredag"</span><span style="color:#000000">, </span><span style="color:#001080">sjanger:</span><span style="color:#A31515"> "Rock"</span><span style="color:#000000">, </span><span style="color:#001080">pris:</span><span style="color:#098658"> 270</span><span style="color:#000000">, </span><span style="color:#001080">bilde:</span><span style="color:#A31515"> "tante_torden_lydboelger.svg"</span><span style="color:#000000">, </span><span style="color:#001080">antall:</span><span style="color:#098658"> 0</span><span style="color:#000000"> }</span></span>
+<span class="line"><span style="color:#000000">];</span></span>
+<span class="line"><span style="color:#0000FF">const</span><span style="color:#0070C1"> maksAntall</span><span style="color:#000000"> = </span><span style="color:#098658">8</span><span style="color:#000000">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Elementene vi trenger fra HTML-en</span></span>
+<span class="line"><span style="color:#0000FF">const</span><span style="color:#0070C1"> artistliste</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelector</span><span style="color:#000000">(</span><span style="color:#A31515">"#artistliste"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#0000FF">const</span><span style="color:#0070C1"> kurvliste</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelector</span><span style="color:#000000">(</span><span style="color:#A31515">"#kurvliste"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#0000FF">const</span><span style="color:#0070C1"> filterknapper</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelectorAll</span><span style="color:#000000">(</span><span style="color:#A31515">".filter"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#0000FF">const</span><span style="color:#0070C1"> sortering</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelector</span><span style="color:#000000">(</span><span style="color:#A31515">"#sortering"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#0000FF">const</span><span style="color:#0070C1"> melding</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelector</span><span style="color:#000000">(</span><span style="color:#A31515">"#melding"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#0000FF">const</span><span style="color:#0070C1"> temaKnapp</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelector</span><span style="color:#000000">(</span><span style="color:#A31515">"#temaKnapp"</span><span style="color:#000000">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">let</span><span style="color:#001080"> valgtDag</span><span style="color:#000000"> = </span><span style="color:#A31515">"Alle"</span><span style="color:#000000">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Lager et element med tekst og klasse</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> lagElement</span><span style="color:#000000">(</span><span style="color:#001080">type</span><span style="color:#000000">, </span><span style="color:#001080">tekst</span><span style="color:#000000">, </span><span style="color:#001080">klasse</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> element</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">createElement</span><span style="color:#000000">(</span><span style="color:#001080">type</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">  element</span><span style="color:#000000">.</span><span style="color:#001080">textContent</span><span style="color:#000000"> = </span><span style="color:#001080">tekst</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#AF00DB">  if</span><span style="color:#000000"> (</span><span style="color:#001080">klasse</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#001080">    element</span><span style="color:#000000">.</span><span style="color:#001080">className</span><span style="color:#000000"> = </span><span style="color:#001080">klasse</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"><span style="color:#AF00DB">  return</span><span style="color:#001080"> element</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Lager en knapp som kjører en funksjon når den trykkes på</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> lagKnapp</span><span style="color:#000000">(</span><span style="color:#001080">tekst</span><span style="color:#000000">, </span><span style="color:#001080">beskrivelse</span><span style="color:#000000">, </span><span style="color:#001080">funksjon</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> knapp</span><span style="color:#000000"> = </span><span style="color:#795E26">lagElement</span><span style="color:#000000">(</span><span style="color:#A31515">"button"</span><span style="color:#000000">, </span><span style="color:#001080">tekst</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">  knapp</span><span style="color:#000000">.</span><span style="color:#795E26">setAttribute</span><span style="color:#000000">(</span><span style="color:#A31515">"aria-label"</span><span style="color:#000000">, </span><span style="color:#001080">beskrivelse</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">  knapp</span><span style="color:#000000">.</span><span style="color:#795E26">addEventListener</span><span style="color:#000000">(</span><span style="color:#A31515">"click"</span><span style="color:#000000">, </span><span style="color:#001080">funksjon</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#AF00DB">  return</span><span style="color:#001080"> knapp</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Sammenligner to artister ut fra valget i nedtrekkslista</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> sammenlign</span><span style="color:#000000">(</span><span style="color:#001080">a</span><span style="color:#000000">, </span><span style="color:#001080">b</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#AF00DB">  if</span><span style="color:#000000"> (</span><span style="color:#001080">sortering</span><span style="color:#000000">.</span><span style="color:#001080">value</span><span style="color:#000000"> === </span><span style="color:#A31515">"navnStigende"</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#AF00DB">    return</span><span style="color:#001080"> a</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000">.</span><span style="color:#795E26">localeCompare</span><span style="color:#000000">(</span><span style="color:#001080">b</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000">, </span><span style="color:#A31515">"no"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">  } </span><span style="color:#AF00DB">else</span><span style="color:#AF00DB"> if</span><span style="color:#000000"> (</span><span style="color:#001080">sortering</span><span style="color:#000000">.</span><span style="color:#001080">value</span><span style="color:#000000"> === </span><span style="color:#A31515">"navnSynkende"</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#AF00DB">    return</span><span style="color:#001080"> b</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000">.</span><span style="color:#795E26">localeCompare</span><span style="color:#000000">(</span><span style="color:#001080">a</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000">, </span><span style="color:#A31515">"no"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">  } </span><span style="color:#AF00DB">else</span><span style="color:#AF00DB"> if</span><span style="color:#000000"> (</span><span style="color:#001080">sortering</span><span style="color:#000000">.</span><span style="color:#001080">value</span><span style="color:#000000"> === </span><span style="color:#A31515">"prisStigende"</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#AF00DB">    return</span><span style="color:#001080"> a</span><span style="color:#000000">.</span><span style="color:#001080">pris</span><span style="color:#000000"> - </span><span style="color:#001080">b</span><span style="color:#000000">.</span><span style="color:#001080">pris</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"><span style="color:#AF00DB">  return</span><span style="color:#001080"> b</span><span style="color:#000000">.</span><span style="color:#001080">pris</span><span style="color:#000000"> - </span><span style="color:#001080">a</span><span style="color:#000000">.</span><span style="color:#001080">pris</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Lager kortet til én artist</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> lagArtistkort</span><span style="color:#000000">(</span><span style="color:#001080">artist</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> kort</span><span style="color:#000000"> = </span><span style="color:#795E26">lagElement</span><span style="color:#000000">(</span><span style="color:#A31515">"article"</span><span style="color:#000000">, </span><span style="color:#A31515">""</span><span style="color:#000000">, </span><span style="color:#A31515">"artist"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> bilde</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">createElement</span><span style="color:#000000">(</span><span style="color:#A31515">"img"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">  bilde</span><span style="color:#000000">.</span><span style="color:#001080">src</span><span style="color:#000000"> = </span><span style="color:#A31515">"src/"</span><span style="color:#000000"> + </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">bilde</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#001080">  bilde</span><span style="color:#000000">.</span><span style="color:#001080">alt</span><span style="color:#000000"> = </span><span style="color:#A31515">"Fargerike lydbølger for "</span><span style="color:#000000"> + </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> info</span><span style="color:#000000"> = </span><span style="color:#795E26">lagElement</span><span style="color:#000000">(</span><span style="color:#A31515">"div"</span><span style="color:#000000">, </span><span style="color:#A31515">""</span><span style="color:#000000">, </span><span style="color:#A31515">"artistInfo"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">  info</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagElement</span><span style="color:#000000">(</span><span style="color:#A31515">"h3"</span><span style="color:#000000">, </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000">));</span></span>
+<span class="line"><span style="color:#001080">  info</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagElement</span><span style="color:#000000">(</span><span style="color:#A31515">"p"</span><span style="color:#000000">, </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">pris</span><span style="color:#000000"> + </span><span style="color:#A31515">" kr"</span><span style="color:#000000">, </span><span style="color:#A31515">"pris"</span><span style="color:#000000">));</span></span>
+<span class="line"><span style="color:#001080">  info</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagElement</span><span style="color:#000000">(</span><span style="color:#A31515">"p"</span><span style="color:#000000">, </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">sjanger</span><span style="color:#000000"> + </span><span style="color:#A31515">", "</span><span style="color:#000000"> + </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">dag</span><span style="color:#000000">.</span><span style="color:#795E26">toLowerCase</span><span style="color:#000000">(), </span><span style="color:#A31515">"sjanger"</span><span style="color:#000000">));</span></span>
+<span class="line"><span style="color:#001080">  info</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagKnapp</span><span style="color:#000000">(</span><span style="color:#A31515">"Legg i kurv"</span><span style="color:#000000">, </span><span style="color:#A31515">"Legg "</span><span style="color:#000000"> + </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000"> + </span><span style="color:#A31515">" i kurven"</span><span style="color:#000000">, </span><span style="color:#0000FF">function</span><span style="color:#000000"> () {</span></span>
+<span class="line"><span style="color:#795E26">    endreAntall</span><span style="color:#000000">(</span><span style="color:#001080">artist</span><span style="color:#000000">, </span><span style="color:#098658">1</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">  }));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#001080">  kort</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#001080">bilde</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">  kort</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#001080">info</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#AF00DB">  return</span><span style="color:#001080"> kort</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Viser artistene som passer med valgt dag, i valgt rekkefølge</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> visArtister</span><span style="color:#000000">() {</span></span>
+<span class="line"><span style="color:#001080">  artistliste</span><span style="color:#000000">.</span><span style="color:#001080">innerHTML</span><span style="color:#000000"> = </span><span style="color:#A31515">""</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#001080">  artister</span><span style="color:#000000">.</span><span style="color:#795E26">sort</span><span style="color:#000000">(</span><span style="color:#001080">sammenlign</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#AF00DB">  for</span><span style="color:#000000"> (</span><span style="color:#0000FF">let</span><span style="color:#001080"> i</span><span style="color:#000000"> = </span><span style="color:#098658">0</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000"> &#x3C; </span><span style="color:#001080">artister</span><span style="color:#000000">.</span><span style="color:#001080">length</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000">++) {</span></span>
+<span class="line"><span style="color:#AF00DB">    if</span><span style="color:#000000"> (</span><span style="color:#001080">valgtDag</span><span style="color:#000000"> === </span><span style="color:#A31515">"Alle"</span><span style="color:#000000"> || </span><span style="color:#001080">artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#001080">dag</span><span style="color:#000000"> === </span><span style="color:#001080">valgtDag</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#001080">      artistliste</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagArtistkort</span><span style="color:#000000">(</span><span style="color:#001080">artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">]));</span></span>
+<span class="line"><span style="color:#000000">    }</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Endrer antall billetter, lagrer og oppdaterer kurven</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> endreAntall</span><span style="color:#000000">(</span><span style="color:#001080">artist</span><span style="color:#000000">, </span><span style="color:#001080">endring</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> nyttAntall</span><span style="color:#000000"> = </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">antall</span><span style="color:#000000"> + </span><span style="color:#001080">endring</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#AF00DB">  if</span><span style="color:#000000"> (</span><span style="color:#001080">nyttAntall</span><span style="color:#000000"> > </span><span style="color:#001080">maksAntall</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#795E26">    visMelding</span><span style="color:#000000">(</span><span style="color:#A31515">"Du kan kjøpe høyst "</span><span style="color:#000000"> + </span><span style="color:#001080">maksAntall</span><span style="color:#000000"> + </span><span style="color:#A31515">" billetter til hver konsert."</span><span style="color:#000000">, </span><span style="color:#0000FF">true</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#AF00DB">    return</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"><span style="color:#001080">  artist</span><span style="color:#000000">.</span><span style="color:#001080">antall</span><span style="color:#000000"> = </span><span style="color:#001080">nyttAntall</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#001080">  localStorage</span><span style="color:#000000">.</span><span style="color:#795E26">setItem</span><span style="color:#000000">(</span><span style="color:#A31515">"fjordfest_"</span><span style="color:#000000"> + </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000">, </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">antall</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#795E26">  visMelding</span><span style="color:#000000">(</span><span style="color:#A31515">""</span><span style="color:#000000">, </span><span style="color:#0000FF">false</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#795E26">  visKurv</span><span style="color:#000000">();</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Lager én linje i kurven</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> lagKurvlinje</span><span style="color:#000000">(</span><span style="color:#001080">artist</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> linje</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">createElement</span><span style="color:#000000">(</span><span style="color:#A31515">"li"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">  linje</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagElement</span><span style="color:#000000">(</span><span style="color:#A31515">"span"</span><span style="color:#000000">, </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000">, </span><span style="color:#A31515">"kurvnavn"</span><span style="color:#000000">));</span></span>
+<span class="line"><span style="color:#001080">  linje</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagKnapp</span><span style="color:#000000">(</span><span style="color:#A31515">"-"</span><span style="color:#000000">, </span><span style="color:#A31515">"Én færre til "</span><span style="color:#000000"> + </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000">, </span><span style="color:#0000FF">function</span><span style="color:#000000"> () {</span></span>
+<span class="line"><span style="color:#795E26">    endreAntall</span><span style="color:#000000">(</span><span style="color:#001080">artist</span><span style="color:#000000">, -</span><span style="color:#098658">1</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">  }));</span></span>
+<span class="line"><span style="color:#001080">  linje</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagElement</span><span style="color:#000000">(</span><span style="color:#A31515">"span"</span><span style="color:#000000">, </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">antall</span><span style="color:#000000">));</span></span>
+<span class="line"><span style="color:#001080">  linje</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagKnapp</span><span style="color:#000000">(</span><span style="color:#A31515">"+"</span><span style="color:#000000">, </span><span style="color:#A31515">"Én til for "</span><span style="color:#000000"> + </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000">, </span><span style="color:#0000FF">function</span><span style="color:#000000"> () {</span></span>
+<span class="line"><span style="color:#795E26">    endreAntall</span><span style="color:#000000">(</span><span style="color:#001080">artist</span><span style="color:#000000">, </span><span style="color:#098658">1</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">  }));</span></span>
+<span class="line"><span style="color:#001080">  linje</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagKnapp</span><span style="color:#000000">(</span><span style="color:#A31515">"Slett"</span><span style="color:#000000">, </span><span style="color:#A31515">"Fjern "</span><span style="color:#000000"> + </span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">navn</span><span style="color:#000000"> + </span><span style="color:#A31515">" fra kurven"</span><span style="color:#000000">, </span><span style="color:#0000FF">function</span><span style="color:#000000"> () {</span></span>
+<span class="line"><span style="color:#795E26">    endreAntall</span><span style="color:#000000">(</span><span style="color:#001080">artist</span><span style="color:#000000">, -</span><span style="color:#001080">artist</span><span style="color:#000000">.</span><span style="color:#001080">antall</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">  }));</span></span>
+<span class="line"><span style="color:#AF00DB">  return</span><span style="color:#001080"> linje</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Regner ut hvor mange billetter som ligger i kurven</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> finnAntallBilletter</span><span style="color:#000000">() {</span></span>
+<span class="line"><span style="color:#0000FF">  let</span><span style="color:#001080"> antall</span><span style="color:#000000"> = </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#AF00DB">  for</span><span style="color:#000000"> (</span><span style="color:#0000FF">let</span><span style="color:#001080"> i</span><span style="color:#000000"> = </span><span style="color:#098658">0</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000"> &#x3C; </span><span style="color:#001080">artister</span><span style="color:#000000">.</span><span style="color:#001080">length</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000">++) {</span></span>
+<span class="line"><span style="color:#001080">    antall</span><span style="color:#000000"> += </span><span style="color:#001080">artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#001080">antall</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"><span style="color:#AF00DB">  return</span><span style="color:#001080"> antall</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Viser kurven og totalprisen</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> visKurv</span><span style="color:#000000">() {</span></span>
+<span class="line"><span style="color:#0000FF">  let</span><span style="color:#001080"> total</span><span style="color:#000000"> = </span><span style="color:#098658">0</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#001080">  kurvliste</span><span style="color:#000000">.</span><span style="color:#001080">innerHTML</span><span style="color:#000000"> = </span><span style="color:#A31515">""</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#AF00DB">  for</span><span style="color:#000000"> (</span><span style="color:#0000FF">let</span><span style="color:#001080"> i</span><span style="color:#000000"> = </span><span style="color:#098658">0</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000"> &#x3C; </span><span style="color:#001080">artister</span><span style="color:#000000">.</span><span style="color:#001080">length</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000">++) {</span></span>
+<span class="line"><span style="color:#AF00DB">    if</span><span style="color:#000000"> (</span><span style="color:#001080">artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#001080">antall</span><span style="color:#000000"> > </span><span style="color:#098658">0</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#001080">      kurvliste</span><span style="color:#000000">.</span><span style="color:#795E26">appendChild</span><span style="color:#000000">(</span><span style="color:#795E26">lagKurvlinje</span><span style="color:#000000">(</span><span style="color:#001080">artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">]));</span></span>
+<span class="line"><span style="color:#001080">      total</span><span style="color:#000000"> += </span><span style="color:#001080">artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#001080">antall</span><span style="color:#000000"> * </span><span style="color:#001080">artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#001080">pris</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">    }</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> antall</span><span style="color:#000000"> = </span><span style="color:#795E26">finnAntallBilletter</span><span style="color:#000000">();</span></span>
+<span class="line"><span style="color:#001080">  document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelector</span><span style="color:#000000">(</span><span style="color:#A31515">"#antallIKurv"</span><span style="color:#000000">).</span><span style="color:#001080">textContent</span><span style="color:#000000"> = </span><span style="color:#001080">antall</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#001080">  document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelector</span><span style="color:#000000">(</span><span style="color:#A31515">"#total"</span><span style="color:#000000">).</span><span style="color:#001080">textContent</span><span style="color:#000000"> = </span><span style="color:#001080">antall</span><span style="color:#000000"> === </span><span style="color:#098658">0</span><span style="color:#000000"> ? </span><span style="color:#A31515">"Kurven er tom."</span><span style="color:#000000"> : </span><span style="color:#A31515">"Totalt: "</span><span style="color:#000000"> + </span><span style="color:#001080">total</span><span style="color:#000000"> + </span><span style="color:#A31515">" kr"</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Viser en melding på siden. Feil får egen farge</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> visMelding</span><span style="color:#000000">(</span><span style="color:#001080">tekst</span><span style="color:#000000">, </span><span style="color:#001080">erFeil</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#001080">  melding</span><span style="color:#000000">.</span><span style="color:#001080">textContent</span><span style="color:#000000"> = </span><span style="color:#001080">tekst</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#001080">  melding</span><span style="color:#000000">.</span><span style="color:#001080">classList</span><span style="color:#000000">.</span><span style="color:#795E26">toggle</span><span style="color:#000000">(</span><span style="color:#A31515">"feil"</span><span style="color:#000000">, </span><span style="color:#001080">erFeil</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Sjekker bestillingen før den godtas</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> bestill</span><span style="color:#000000">(</span><span style="color:#001080">hendelse</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#001080">  hendelse</span><span style="color:#000000">.</span><span style="color:#795E26">preventDefault</span><span style="color:#000000">();</span></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> kallenavn</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelector</span><span style="color:#000000">(</span><span style="color:#A31515">"#kallenavn"</span><span style="color:#000000">).</span><span style="color:#001080">value</span><span style="color:#000000">.</span><span style="color:#795E26">trim</span><span style="color:#000000">();</span></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> antall</span><span style="color:#000000"> = </span><span style="color:#795E26">finnAntallBilletter</span><span style="color:#000000">();</span></span>
+<span class="line"><span style="color:#AF00DB">  if</span><span style="color:#000000"> (</span><span style="color:#001080">antall</span><span style="color:#000000"> === </span><span style="color:#098658">0</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#795E26">    visMelding</span><span style="color:#000000">(</span><span style="color:#A31515">"Legg minst én billett i kurven først."</span><span style="color:#000000">, </span><span style="color:#0000FF">true</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">  } </span><span style="color:#AF00DB">else</span><span style="color:#AF00DB"> if</span><span style="color:#000000"> (</span><span style="color:#001080">kallenavn</span><span style="color:#000000"> === </span><span style="color:#A31515">""</span><span style="color:#000000">) {</span></span>
+<span class="line"><span style="color:#795E26">    visMelding</span><span style="color:#000000">(</span><span style="color:#A31515">"Skriv et kallenavn på bestillingen."</span><span style="color:#000000">, </span><span style="color:#0000FF">true</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">  } </span><span style="color:#AF00DB">else</span><span style="color:#000000"> {</span></span>
+<span class="line"><span style="color:#AF00DB">    for</span><span style="color:#000000"> (</span><span style="color:#0000FF">let</span><span style="color:#001080"> i</span><span style="color:#000000"> = </span><span style="color:#098658">0</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000"> &#x3C; </span><span style="color:#001080">artister</span><span style="color:#000000">.</span><span style="color:#001080">length</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000">++) {</span></span>
+<span class="line"><span style="color:#795E26">      endreAntall</span><span style="color:#000000">(</span><span style="color:#001080">artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">], -</span><span style="color:#001080">artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#001080">antall</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">    }</span></span>
+<span class="line"><span style="color:#795E26">    visMelding</span><span style="color:#000000">(</span><span style="color:#A31515">"Takk, "</span><span style="color:#000000"> + </span><span style="color:#001080">kallenavn</span><span style="color:#000000"> + </span><span style="color:#A31515">"! Du har bestilt "</span><span style="color:#000000"> + </span><span style="color:#001080">antall</span><span style="color:#000000"> + </span><span style="color:#A31515">" billetter. (Bare på liksom.)"</span><span style="color:#000000">, </span><span style="color:#0000FF">false</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#000000">  }</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Bytter mellom lyst og mørkt tema</span></span>
+<span class="line"><span style="color:#0000FF">function</span><span style="color:#795E26"> byttTema</span><span style="color:#000000">() {</span></span>
+<span class="line"><span style="color:#0000FF">  const</span><span style="color:#0070C1"> erDag</span><span style="color:#000000"> = </span><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#001080">body</span><span style="color:#000000">.</span><span style="color:#001080">classList</span><span style="color:#000000">.</span><span style="color:#795E26">toggle</span><span style="color:#000000">(</span><span style="color:#A31515">"dag"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">  temaKnapp</span><span style="color:#000000">.</span><span style="color:#001080">textContent</span><span style="color:#000000"> = </span><span style="color:#001080">erDag</span><span style="color:#000000"> ? </span><span style="color:#A31515">"Natt"</span><span style="color:#000000"> : </span><span style="color:#A31515">"Dag"</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Henter kurven fra forrige besøk</span></span>
+<span class="line"><span style="color:#AF00DB">for</span><span style="color:#000000"> (</span><span style="color:#0000FF">let</span><span style="color:#001080"> i</span><span style="color:#000000"> = </span><span style="color:#098658">0</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000"> &#x3C; </span><span style="color:#001080">artister</span><span style="color:#000000">.</span><span style="color:#001080">length</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000">++) {</span></span>
+<span class="line"><span style="color:#001080">  artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#001080">antall</span><span style="color:#000000"> = </span><span style="color:#795E26">Number</span><span style="color:#000000">(</span><span style="color:#001080">localStorage</span><span style="color:#000000">.</span><span style="color:#795E26">getItem</span><span style="color:#000000">(</span><span style="color:#A31515">"fjordfest_"</span><span style="color:#000000"> + </span><span style="color:#001080">artister</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#001080">navn</span><span style="color:#000000">));</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#008000">// Lyttere</span></span>
+<span class="line"><span style="color:#AF00DB">for</span><span style="color:#000000"> (</span><span style="color:#0000FF">let</span><span style="color:#001080"> i</span><span style="color:#000000"> = </span><span style="color:#098658">0</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000"> &#x3C; </span><span style="color:#001080">filterknapper</span><span style="color:#000000">.</span><span style="color:#001080">length</span><span style="color:#000000">; </span><span style="color:#001080">i</span><span style="color:#000000">++) {</span></span>
+<span class="line"><span style="color:#001080">  filterknapper</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#795E26">addEventListener</span><span style="color:#000000">(</span><span style="color:#A31515">"click"</span><span style="color:#000000">, </span><span style="color:#0000FF">function</span><span style="color:#000000"> () {</span></span>
+<span class="line"><span style="color:#001080">    document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelector</span><span style="color:#000000">(</span><span style="color:#A31515">".valgt"</span><span style="color:#000000">).</span><span style="color:#001080">classList</span><span style="color:#000000">.</span><span style="color:#795E26">remove</span><span style="color:#000000">(</span><span style="color:#A31515">"valgt"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">    filterknapper</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#001080">classList</span><span style="color:#000000">.</span><span style="color:#795E26">add</span><span style="color:#000000">(</span><span style="color:#A31515">"valgt"</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">    valgtDag</span><span style="color:#000000"> = </span><span style="color:#001080">filterknapper</span><span style="color:#000000">[</span><span style="color:#001080">i</span><span style="color:#000000">].</span><span style="color:#001080">dataset</span><span style="color:#000000">.</span><span style="color:#001080">dag</span><span style="color:#000000">;</span></span>
+<span class="line"><span style="color:#795E26">    visArtister</span><span style="color:#000000">();</span></span>
+<span class="line"><span style="color:#000000">  });</span></span>
+<span class="line"><span style="color:#000000">}</span></span>
+<span class="line"><span style="color:#001080">sortering</span><span style="color:#000000">.</span><span style="color:#795E26">addEventListener</span><span style="color:#000000">(</span><span style="color:#A31515">"change"</span><span style="color:#000000">, </span><span style="color:#001080">visArtister</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">temaKnapp</span><span style="color:#000000">.</span><span style="color:#795E26">addEventListener</span><span style="color:#000000">(</span><span style="color:#A31515">"click"</span><span style="color:#000000">, </span><span style="color:#001080">byttTema</span><span style="color:#000000">);</span></span>
+<span class="line"><span style="color:#001080">document</span><span style="color:#000000">.</span><span style="color:#795E26">querySelector</span><span style="color:#000000">(</span><span style="color:#A31515">"#bestilling"</span><span style="color:#000000">).</span><span style="color:#795E26">addEventListener</span><span style="color:#000000">(</span><span style="color:#A31515">"submit"</span><span style="color:#000000">, </span><span style="color:#001080">bestill</span><span style="color:#000000">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#795E26">visArtister</span><span style="color:#000000">();</span></span>
+<span class="line"><span style="color:#795E26">visKurv</span><span style="color:#000000">();</span></span></code></pre>
+  </main>
+  <footer><p>Laget med KI, som et eksempel på høyt nivå i faget.</p></footer>
+</body>
+</html>

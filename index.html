@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Se hva du kan lage i Informasjonsteknologi 1 og 2 på videregående.">
+  <title>IT1 og IT2 - se hva du kan lage</title>
+  <link rel="icon" href="romskip/spill/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="script/script.js" defer></script>
+</head>
+<body>
+  <!-- Toppen -->
+  <header>
+    <p class="merke">Informasjonsteknologi 1 og 2</p>
+    <h1>Kod nettsider. Kod spill. Eller begge deler.</h1>
+    <p class="ingress">Her kan du prøve det du lærer å lage. Du trenger ikke å kunne noe fra før.</p>
+    <nav>
+      <a class="knapp hoved" href="#eksempler">Prøv eksemplene</a>
+      <a class="knapp" href="#fagene">Hva lærer jeg?</a>
+      <a class="knapp" href="#sporsmal">Spørsmål og svar</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Action Hero II -->
+    <section class="storspill">
+      <video autoplay muted loop playsinline poster="media/action_hero_2.jpg" aria-label="Klipp fra spillet Action Hero II">
+        <source src="media/action_hero_2.mp4" type="video/mp4">
+      </video>
+      <div>
+        <h2>Action Hero II</h2>
+        <p>Et stort spill i Python, språket du lærer i IT2. Laget av læreren, AI-assistert. Det er mye større enn spillene vi lager i timene, men det bygger på det samme: klasser, kollisjoner og en spill-løkke.</p>
+        <p class="krav">Trenger PC med tastatur og mus.</p>
+        <a class="knapp hoved" href="https://akebjork.github.io/testserver/actionhero2/">Spill Action Hero II</a>
+      </div>
+    </section>
+
+    <!-- Eksempler -->
+    <section id="eksempler">
+      <h2>Oppgaver på nivå med faget</h2>
+      <div class="omEksempler">
+        <p>Dette er konkrete oppgaver på nivå med det vi lærer i faget, løst på høyt nivå. Alle er laget med KI, ikke av elever.</p>
+        <p class="lapp">Hvorfor KI? Læreren legger ikke ut fasiten til oppgaver som kanskje ikke er delt ut ennå ;)</p>
+      </div>
+      <div class="kortliste">
+        <article class="kort">
+          <img src="media/fjordfest.jpg" alt="Nettsiden Fjordfest med solnedgang over fjell">
+          <div class="kortinnhold">
+            <p class="merke it1">IT1</p>
+            <h3>Fjordfest</h3>
+            <p>En nettside for en festival. Velg konserter, sorter dem og fyll kurven.</p>
+            <p class="laerer">HTML, CSS og JavaScript</p>
+            <a class="knapp hoved" href="fjordfest/index.html">Åpne siden</a>
+            <a class="knapp" href="fjordfest/kode.html">Se koden</a>
+          </div>
+        </article>
+        <article class="kort">
+          <img src="media/romskip.jpg" alt="Et romskip som flyr mellom asteroider og stjerner">
+          <div class="kortinnhold">
+            <p class="merke it2">IT2</p>
+            <h3>Romskip</h3>
+            <p>Samle stjerner og styr unna asteroidene. Virker også på mobil.</p>
+            <p class="laerer">Python, PyGame, klasser og arv</p>
+            <a class="knapp hoved" href="romskip/spill/index.html">Spill</a>
+            <a class="knapp" href="romskip/kode.html">Se koden</a>
+          </div>
+        </article>
+        <article class="kort">
+          <img src="media/spilltid.png" alt="Linjediagram over hvor mange minutter ulike aldersgrupper spiller per dag">
+          <div class="kortinnhold">
+            <p class="merke it2">IT2</p>
+            <h3>Hvem spiller mest?</h3>
+            <p>Et program som leser ekte tall fra SSB, finner svaret og tegner grafen.</p>
+            <p class="laerer">Python, CSV-filer og grafer</p>
+            <a class="knapp hoved" href="spilltid/kode.html">Se graf og kode</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Hva fagene består av -->
+    <section id="fagene">
+      <h2>Begge fagene er koding</h2>
+      <p>Slik er timene fordelt, omtrent.</p>
+      <div class="fagliste">
+        <article class="fag" id="vektIT1">
+          <h3>IT1: nettsider</h3>
+          <div class="stolpe"></div>
+          <ul></ul>
+        </article>
+        <article class="fag" id="vektIT2">
+          <h3>IT2: spill og programmer</h3>
+          <div class="stolpe"></div>
+          <ul></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Forskjellen -->
+    <section>
+      <h2>Hva er forskjellen?</h2>
+      <div class="fagliste">
+        <article class="fag">
+          <h3>Velg IT1 hvis du</h3>
+          <ul class="punkter">
+            <li>vil lage nettsider som andre kan besøke</li>
+            <li>vil kode, og samtidig bestemme hvordan det skal se ut</li>
+            <li>vil vite hvordan PC-er og nettverk virker</li>
+          </ul>
+          <p>I karakteren teller koden sammen med nettsiden som helhet, teori og drøfting. Du kan derfor gjøre det godt uten å være den sterkeste til å kode.</p>
+        </article>
+        <article class="fag">
+          <h3>Velg IT2 hvis du</h3>
+          <ul class="punkter">
+            <li>liker å kode, eller har lyst til å bli god i det</li>
+            <li>vil lage egne spill</li>
+            <li>vil bruke kode til å finne svar i ekte data</li>
+          </ul>
+          <p>Her går vi dypere i programmering. Karakteren henger tettere sammen med hvor godt du forstår koden, så du bør like å kode.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Spørsmål -->
+    <section id="sporsmal">
+      <h2>Spørsmål og svar</h2>
+      <details>
+        <summary>Må jeg kunne programmere fra før?</summary>
+        <p>Nei. Begge fagene begynner helt fra starten.</p>
+      </details>
+      <details>
+        <summary>Må jeg ta IT1 før IT2?</summary>
+        <p>Nei. Fagene bygger ikke på hverandre. Du kan ta ett av dem, begge samtidig, eller dem etter hverandre i den rekkefølgen du vil.</p>
+      </details>
+      <details>
+        <summary>Hvordan blir jeg vurdert?</summary>
+        <p>Med prosjekter og prøver. I begge fagene forklarer du også koden din muntlig.</p>
+      </details>
+      <details>
+        <summary>Er det eksamen?</summary>
+        <p>Bare hvis du blir trukket ut. I IT1 er eksamen muntlig-praktisk. I IT2 er den skriftlig eller muntlig-praktisk.</p>
+      </details>
+      <details>
+        <summary>Gir fagene realfagspoeng?</summary>
+        <p>Ja. Fra opptaket i 2028 gir hvert av fagene 0,25 poeng. Se <a href="https://www.samordnaopptak.no/universitet-og-hogskole/poengberegning/realfagspoeng.html" target="_blank" rel="noopener noreferrer">reglene hos Samordna opptak</a>.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Siden og eksemplene er laget med KI, etter bestilling fra læreren. Tall om spilling: SSB, tabell 12947.</p>
+  </footer>
+</body>
+</html>
